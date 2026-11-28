@@ -260,3 +260,33 @@ def test_configuracion_lee_el_entorno(monkeypatch):
     assert cfg.inventario_url == "http://inv:1"
     assert cfg.timeout_clientes_s == 3.5
     assert cfg.telemetria_url is None
+
+
+# ------------------------------------------------------------------ todas las plantas (Equipo 1)
+
+def test_inventario_lista_plantas_paginadas_sin_repetidos():
+    paginas = {0: [{"id": "PL-001"}, {"id": "PL-002"}], 2: [{"plantaId": "PL-003"}, {"id": "PL-001"}]}
+    vistas = []
+
+    def responder(peticion: httpx.Request) -> httpx.Response:
+        assert peticion.url.path == "/plantas"
+        offset = int(peticion.url.params["offset"])
+        vistas.append(offset)
+        return httpx.Response(200, json={"datos": paginas[offset], "total": 4, "limit": 200, "offset": offset})
+
+    cliente = ClienteInventarioHttp("http://inventario:9000", transporte=transporte(responder))
+    assert cliente.listar_plantas() == ["PL-001", "PL-002", "PL-003"]
+    assert vistas == [0, 2]
+
+
+def test_inventario_planta_sin_id_es_dependencia_fallida():
+    cliente = ClienteInventarioHttp("http://inventario:9000",
+                                    transporte=transporte(lambda _p: httpx.Response(200, json=[{"nombre": "x"}])))
+    with pytest.raises(ErrorApi) as error:
+        cliente.listar_plantas()
+    assert error.value.status == 502
+
+
+def test_modo_simulado_lista_plantas():
+    with crear_fuente(Configuracion(modo_simulado=True)) as fuente:
+        assert fuente.listar_plantas() == ["PL-001", "PL-002", "PL-003"]
