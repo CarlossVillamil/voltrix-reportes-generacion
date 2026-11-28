@@ -162,3 +162,78 @@ def test_verificar_conexion():
     assert database.verificar_conexion() is True
     database.configurar(database.crear_engine("postgresql+psycopg://x:y@127.0.0.1:1/nada"))
     assert database.verificar_conexion() is False
+
+
+# ------------------------ registrar(): ejecuciones completas y fallidas ------------------------
+
+DATOS_EJECUCION = dict(request_id="req-reg", equipo_consumidor="equipo-5", modo="paralelo", workers=2,
+                       granularidad="dia", nivel="planta", desde=INICIO, hasta=INICIO + timedelta(days=3),
+                       planta_ids=["PL-001"])
+
+
+def estado_de(ejecucion_id):
+    with database.transaccion() as s:
+        return s.execute(text("SELECT estado, mensaje_error, generados FROM ejecucion_calculo WHERE id = :e"),
+                         {"e": ejecucion_id}).one()
+
+
+def test_registrar_ejecucion_completa_con_sus_agregados():
+    with ejecuciones.registrar(**DATOS_EJECUCION) as eid:
+        with database.transaccion() as s:
+            agregados.guardar(s, [agregado(d) for d in range(3)], ejecucion_id=eid)
+            ejecuciones.completar(s, eid, elementos=2880, generados=3, duracion_ms=120)
+    assert tuple(estado_de(eid)) == ("completado", None, 3)
+    with database.transaccion() as s:
+        _, total = agregados.consultar(s, planta_id="PL-001")
+    assert total == 3
+
+
+def test_registrar_deja_en_curso_visible_mientras_calcula():
+    with ejecuciones.registrar(**DATOS_EJECUCION) as eid:
+        assert estado_de(eid).estado == "en_curso"  # ya está guardada aunque el cálculo no termine
+        with database.transaccion() as s:
+            ejecuciones.completar(s, eid, elementos=0, generados=0, duracion_ms=1)
+
+
+def test_registrar_guarda_el_error_y_lo_propaga():
+    with pytest.raises(RuntimeError, match="Telemetría"):
+        with ejecuciones.registrar(**DATOS_EJECUCION) as eid:
+            raise RuntimeError("Telemetría respondió 503")
+    estado, mensaje, _ = estado_de(eid)
+    assert estado == "error"
+    assert "RuntimeError: Telemetría respondió 503" == mensaje
+
+
+def test_registrar_no_deja_agregados_a_medias_si_falla_al_guardar():
+    with pytest.raises(RuntimeError):
+        with ejecuciones.registrar(**DATOS_EJECUCION) as eid:
+            with database.transaccion() as s:
+                agregados.guardar(s, [agregado(d) for d in range(3)], ejecucion_id=eid)
+                raise RuntimeError("falla antes de completar")
+    assert estado_de(eid).estado == "error"
+    with database.transaccion() as s:
+        _, total = agregados.consultar(s)
+    assert total == 0  # la transacción de los resultados se deshizo completa
+
+
+def test_registrar_usa_el_mensaje_de_un_error_de_la_api():
+    class ErrorConMensaje(Exception):
+        mensaje = "Inventario de Activos no respondió."
+
+    with pytest.raises(ErrorConMensaje):
+        with ejecuciones.registrar(**DATOS_EJECUCION) as eid:
+            raise ErrorConMensaje()
+    assert estado_de(eid).mensaje_error == "ErrorConMensaje: Inventario de Activos no respondió."
+
+
+def test_post_generar_registra_la_ejecucion():
+    from app.services import generacion
+
+    resultado = generacion.generar(
+        {"desde": INICIO, "hasta": INICIO + timedelta(days=1), "granularidad": "dia", "nivel": "planta"},
+        modo="secuencial", workers=None, request_id="req-post", equipo_consumidor="equipo-7",
+    )
+    assert resultado["metricas"]["workers"] == 1
+    with database.transaccion() as s:
+        [ultima] = ejecuciones.ultimas(s, limit=1)
+    assert (ultima["requestId"], ultima["equipoConsumidor"], ultima["estado"]) == ("req-post", "equipo-7", "completado")

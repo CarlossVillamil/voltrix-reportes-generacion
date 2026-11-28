@@ -10,7 +10,8 @@ ejemplo de GET /reportes/generacion vienen de db/datos_ejemplo.sql.
 Pendiente para el Avance 2, en el punto marcado con TODO:
   1. Obtener capacidades (Equipo 1) y lecturas (Equipo 2) con los clientes  -> Camilo
   2. Calcular con agregador_secuencial / agregador_paralelo (Map-Reduce)    -> Tiffany
-  3. Guardar con agregados.guardar(sesion, resultado, ejecucion_id)
+  3. Guardar con agregados.guardar(sesion, resultado, ejecucion_id), en la misma transacción
+     que ejecuciones.completar()                                            -> Sebastián
 """
 
 from __future__ import annotations
@@ -45,27 +46,30 @@ def generar(
     n_workers = workers_efectivos(modo, workers)
     inicio = time.perf_counter()
 
-    with transaccion() as sesion:
-        ejecucion_id = ejecuciones.iniciar(
-            sesion,
-            request_id=request_id,
-            equipo_consumidor=equipo_consumidor,
-            modo=modo,
-            workers=n_workers,
-            granularidad=solicitud["granularidad"],
-            nivel=solicitud["nivel"],
-            desde=solicitud["desde"],
-            hasta=solicitud["hasta"],
-            planta_ids=solicitud.get("plantaIds"),
-        )
+    # registrar() deja la ejecución en en_curso de inmediato y, si algo falla dentro del bloque,
+    # la marca como error en su propia transacción antes de propagar la excepción.
+    with ejecuciones.registrar(
+        request_id=request_id,
+        equipo_consumidor=equipo_consumidor,
+        modo=modo,
+        workers=n_workers,
+        granularidad=solicitud["granularidad"],
+        nivel=solicitud["nivel"],
+        desde=solicitud["desde"],
+        hasta=solicitud["hasta"],
+        planta_ids=solicitud.get("plantaIds"),
+    ) as ejecucion_id:
 
-        # TODO (Avance 2): obtener datos de los Equipos 1 y 2, calcular y guardar los agregados.
+        # TODO (Avance 2): obtener datos de los Equipos 1 y 2 y calcular. Los agregados se guardan
+        # con agregados.guardar(sesion, resultado, ejecucion_id) dentro de la transacción de abajo,
+        # junto con completar(), para que resultados y estado queden juntos o no quede ninguno.
         elementos = 0
         generados = 0
 
         duracion_ms = int((time.perf_counter() - inicio) * 1000)
-        ejecuciones.completar(sesion, ejecucion_id, elementos=elementos, generados=generados,
-                              duracion_ms=duracion_ms)
+        with transaccion() as sesion:
+            ejecuciones.completar(sesion, ejecucion_id, elementos=elementos, generados=generados,
+                                  duracion_ms=duracion_ms)
 
     return {
         "generados": generados,

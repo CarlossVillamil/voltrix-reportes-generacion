@@ -11,13 +11,15 @@ o, si algo falla:
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
 from datetime import datetime
 from typing import Any
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from .database import transaccion
 from .models import EjecucionCalculo
 
 
@@ -74,6 +76,41 @@ def marcar_error(sesion: Session, ejecucion_id: int, mensaje: str) -> None:
     ejecucion.mensaje_error = mensaje[:2000]
     ejecucion.finalizado_en = func.now()
     sesion.flush()
+
+
+@contextmanager
+def registrar(**datos: Any) -> Iterator[int]:
+    """Registra una ejecución completa, también cuando falla. Devuelve su id.
+
+    Usa transacciones separadas para que nada se pierda:
+      1. Al entrar, guarda la ejecución en estado en_curso (commit inmediato).
+      2. Dentro del bloque, quien llama calcula y, en UNA transacción, guarda los agregados
+         y llama a completar(): resultados y estado quedan juntos o no queda ninguno.
+      3. Si el bloque lanza una excepción, la marca como error en otra transacción
+         y vuelve a lanzar la excepción.
+
+    Uso en la capa de servicios:
+        with ejecuciones.registrar(request_id=..., modo=..., workers=..., granularidad=...,
+                                   nivel=..., desde=..., hasta=..., planta_ids=...) as ejecucion_id:
+            resultado = calcular(...)
+            with transaccion() as sesion:
+                agregados.guardar(sesion, resultado, ejecucion_id)
+                ejecuciones.completar(sesion, ejecucion_id, elementos=..., generados=..., duracion_ms=...)
+
+    Los argumentos son los mismos de iniciar(), sin la sesión.
+    """
+    with transaccion() as sesion:
+        ejecucion_id = iniciar(sesion, **datos)
+    try:
+        yield ejecucion_id
+    except BaseException as error:
+        mensaje = getattr(error, "mensaje", None) or str(error) or type(error).__name__
+        try:
+            with transaccion() as sesion:
+                marcar_error(sesion, ejecucion_id, f"{type(error).__name__}: {mensaje}")
+        except Exception:
+            pass  # si la base de datos tampoco responde, prima el error original
+        raise
 
 
 def ultimas(sesion: Session, limit: int = 20) -> list[dict[str, Any]]:
