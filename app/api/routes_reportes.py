@@ -5,9 +5,10 @@ from __future__ import annotations
 from datetime import timedelta
 from typing import Annotated
 
-from fastapi import APIRouter, Header, Query
+from fastapi import APIRouter, Depends, Header, Query
 from pydantic import AwareDatetime
 
+from app.api import admision
 from app.api.errores import rango_excedido, solicitud_invalida
 from app.api.schemas import (
     PATRON_EQUIPO,
@@ -24,7 +25,8 @@ from app.repositories import agregados
 from app.repositories.database import transaccion
 from app.services import generacion
 
-router = APIRouter(prefix="/reportes", tags=["Reportes"])
+# Límite de 30 peticiones por minuto por consumidor en todas las rutas de /reportes
+router = APIRouter(prefix="/reportes", tags=["Reportes"], dependencies=[Depends(admision.limitar_tasa)])
 
 EquipoConsumidor = Annotated[str | None, Header(alias="X-Equipo-Consumidor", pattern=PATRON_EQUIPO)]
 
@@ -72,11 +74,15 @@ def generar_reportes(
     if solicitud.hasta - solicitud.desde > timedelta(days=config.max_dias_rango):
         raise rango_excedido(config.max_dias_rango)
 
-    resultado = generacion.generar(
-        solicitud.model_dump(),
-        modo=modo,
-        workers=workers,
-        request_id=request_id_actual(),
-        equipo_consumidor=equipo,
-    )
+    # Sobrecarga: no se empieza un cálculo con la memoria por encima del umbral, y solo se
+    # ejecuta uno a la vez. Ambos casos responden 429 con Retry-After sin tocar la base de datos.
+    admision.verificar_memoria()
+    with admision.turno_calculo():
+        resultado = generacion.generar(
+            solicitud.model_dump(),
+            modo=modo,
+            workers=workers,
+            request_id=request_id_actual(),
+            equipo_consumidor=equipo,
+        )
     return ResultadoGeneracion.model_validate(resultado)

@@ -16,7 +16,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.exc import OperationalError
 
-from app.api import routes_operacion, routes_reportes
+from app.api import admision, routes_operacion, routes_reportes
 from app.main import app
 from app.services import generacion
 
@@ -59,6 +59,9 @@ def cliente(monkeypatch, llamadas):
     monkeypatch.setattr(routes_reportes.generacion, "generar", generar)
     monkeypatch.setattr(routes_reportes, "transaccion", nullcontext)
     monkeypatch.setattr(routes_operacion.database, "verificar_conexion", lambda: True)
+    # El control de sobrecarga se prueba en test_admision.py; aquí no debe interferir
+    admision.reiniciar()
+    monkeypatch.setattr(admision, "uso_memoria", lambda: 0.10)
     return TestClient(app, raise_server_exceptions=False)
 
 
