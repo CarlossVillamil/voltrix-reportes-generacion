@@ -62,6 +62,16 @@ def test_guardar_y_consultar_paginado():
     assert pagina[0]["activoId"] is None
 
 
+def test_guardar_por_lotes_supera_el_limite_de_parametros():
+    # 31 días por hora y por activo de 3 plantas: 13 392 filas, más de 65 535 parámetros juntos
+    filas = [agregado(d, activo=f"PL-001-PS-{a:02d}") for a in range(1, 19) for d in range(744)]
+    with database.transaccion() as s:
+        assert agregados.guardar(s, filas) == len(filas)
+    with database.transaccion() as s:
+        _, total = agregados.consultar(s, activo_id="PL-001-PS-18", limit=1)
+    assert total == 744
+
+
 def test_guardar_reemplaza_el_mismo_periodo():
     with database.transaccion() as s:
         agregados.guardar(s, [agregado(0, energia=100)])

@@ -34,6 +34,8 @@ CAMPOS: dict[str, str] = {
     "generadoEn": "generado_en",
 }
 OBLIGATORIOS = ("plantaId", "granularidad", "periodoInicio", "periodoFin", "energiaKwh", "numeroLecturas")
+# 15 columnas por fila: 2000 filas son 30 000 parámetros, bajo el límite de 65 535 de PostgreSQL
+FILAS_POR_LOTE = 2000
 
 
 def a_contrato(agregado: AgregadoGeneracion) -> dict[str, Any]:
@@ -115,11 +117,14 @@ def guardar(
     if not filas:
         return 0
 
+    # PostgreSQL admite como máximo 65 535 parámetros por sentencia: 31 días por hora y por
+    # activo superan ese límite, así que se inserta por lotes (dentro de la misma transacción).
     clave = ("planta_id", "activo_id", "granularidad", "periodo_inicio")
-    sentencia = insert(AgregadoGeneracion).values(filas)
-    sentencia = sentencia.on_conflict_do_update(
-        constraint="uq_agregado_periodo",
-        set_={columna: sentencia.excluded[columna] for columna in filas[0] if columna not in clave},
-    )
-    sesion.execute(sentencia)
+    for inicio in range(0, len(filas), FILAS_POR_LOTE):
+        sentencia = insert(AgregadoGeneracion).values(filas[inicio:inicio + FILAS_POR_LOTE])
+        sentencia = sentencia.on_conflict_do_update(
+            constraint="uq_agregado_periodo",
+            set_={columna: sentencia.excluded[columna] for columna in filas[0] if columna not in clave},
+        )
+        sesion.execute(sentencia)
     return len(filas)
