@@ -62,6 +62,16 @@ def test_guardar_y_consultar_paginado():
     assert pagina[0]["activoId"] is None
 
 
+def test_guardar_por_lotes_supera_el_limite_de_parametros():
+    # 31 días por hora y por activo de 3 plantas: 13 392 filas, más de 65 535 parámetros juntos
+    filas = [agregado(d, activo=f"PL-001-PS-{a:02d}") for a in range(1, 19) for d in range(744)]
+    with database.transaccion() as s:
+        assert agregados.guardar(s, filas) == len(filas)
+    with database.transaccion() as s:
+        _, total = agregados.consultar(s, activo_id="PL-001-PS-18", limit=1)
+    assert total == 744
+
+
 def test_guardar_reemplaza_el_mismo_periodo():
     with database.transaccion() as s:
         agregados.guardar(s, [agregado(0, energia=100)])
@@ -226,14 +236,22 @@ def test_registrar_usa_el_mensaje_de_un_error_de_la_api():
     assert estado_de(eid).mensaje_error == "ErrorConMensaje: Inventario de Activos no respondió."
 
 
-def test_post_generar_registra_la_ejecucion():
-    from app.services import generacion
+def test_post_generar_registra_la_ejecucion(monkeypatch):
+    from app.config import Configuracion
+    from app.services import clientes, generacion
 
+    # Datos simulados de los Equipos 1 y 2; cálculo y base de datos reales
+    monkeypatch.setattr(generacion, "crear_fuente", lambda: clientes.crear_fuente(Configuracion(modo_simulado=True)))
     resultado = generacion.generar(
-        {"desde": INICIO, "hasta": INICIO + timedelta(days=1), "granularidad": "dia", "nivel": "planta"},
+        {"plantaIds": ["PL-001"], "desde": INICIO, "hasta": INICIO + timedelta(days=1),
+         "granularidad": "dia", "nivel": "planta"},
         modo="secuencial", workers=None, request_id="req-post", equipo_consumidor="equipo-7",
     )
+    assert resultado["generados"] == 1
     assert resultado["metricas"]["workers"] == 1
     with database.transaccion() as s:
         [ultima] = ejecuciones.ultimas(s, limit=1)
+        enlazados = s.scalar(text("SELECT count(*) FROM agregado_generacion WHERE ejecucion_id = :id"),
+                             {"id": ultima["id"]})
     assert (ultima["requestId"], ultima["equipoConsumidor"], ultima["estado"]) == ("req-post", "equipo-7", "completado")
+    assert (ultima["generados"], enlazados) == (1, 1)

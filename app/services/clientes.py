@@ -17,6 +17,8 @@ en ErrorApi 502 DEPENDENCIA_FALLIDA, como pide el contrato.
 
 SUPUESTOS SOBRE LOS CONTRATOS DE LOS EQUIPOS 1 Y 2 (ajustar aquí si difieren):
   * GET {INVENTARIO_URL}/activos/{id}        -> objeto con id, plantaId, tipo y capacidadNominalKw.
+  * GET {INVENTARIO_URL}/plantas             -> plantas con id (o plantaId), paginadas como abajo.
+    Solo se usa cuando POST /reportes/generar llega sin plantaIds ("todas las plantas").
   * GET {TELEMETRIA_URL}/telemetria/{planta} -> lecturas con activoId, timestamp y potenciaKw,
     filtradas con ?desde=&hasta= (RFC 3339; desde inclusivo, hasta exclusivo) y paginadas con
     ?limit= (por defecto 50, máximo 200) y ?offset= (por defecto 0). La respuesta puede ser una
@@ -65,6 +67,7 @@ LecturasPlanta = dict[str, tuple[np.ndarray, np.ndarray]]
 # ------------------------------------------------------------------ interfaces
 
 class ClienteInventario(Protocol):
+    def listar_plantas(self) -> list[str]: ...
     def obtener_activo(self, activo_id: str) -> ActivoInfo: ...
     def close(self) -> None: ...
 
@@ -136,6 +139,41 @@ class _ClienteHttp:
         log.warning("dependencia fallida (%s): %s", self._equipo, problema, exc_info=causa is not None)
         return dependencia_fallida(self._equipo, problema, f"{self._servicio} no respondió como se esperaba.")
 
+    def _get_paginado(self, ruta: str, params: dict[str, Any], que: str) -> list[dict[str, Any]]:
+        """Recorre todas las páginas (?limit=&offset=) y devuelve los elementos juntos."""
+        elementos: list[dict[str, Any]] = []
+        offset = 0
+        while True:
+            cuerpo = self._get(ruta, {**params, "limit": PAGINA_TELEMETRIA, "offset": offset})
+            pagina = self._extraer_lista(ruta, cuerpo, que)
+            elementos.extend(pagina)
+            offset += len(pagina)
+            if self._es_ultima_pagina(cuerpo, len(pagina), offset):
+                return elementos
+
+    @staticmethod
+    def _es_ultima_pagina(cuerpo: Any, recibidas: int, offset: int) -> bool:
+        """Con "total" se sabe exactamente; sin él, una página incompleta indica que no hay más.
+
+        Si el servidor recortó el límite pedido, se usa el "limit" que informa en la respuesta.
+        """
+        if recibidas == 0:
+            return True
+        datos = cuerpo if isinstance(cuerpo, dict) else {}
+        if datos.get("total") is not None:
+            return offset >= int(datos["total"])
+        limite = int(datos.get("limit") or PAGINA_TELEMETRIA)
+        return recibidas < limite
+
+    def _extraer_lista(self, ruta: str, cuerpo: Any, que: str = "lecturas") -> list[dict[str, Any]]:
+        if isinstance(cuerpo, list):
+            return cuerpo
+        if isinstance(cuerpo, dict):
+            for nombre in CAMPOS_LISTA:
+                if isinstance(cuerpo.get(nombre), list):
+                    return cuerpo[nombre]
+        raise self._fallo(f"GET {ruta} no devolvió una lista de {que}")
+
 
 # ------------------------------------------------------------------ Equipo 1: Inventario
 
@@ -145,6 +183,15 @@ class ClienteInventarioHttp(_ClienteHttp):
         super().__init__(url_base=url_base, variable="INVENTARIO_URL", equipo=EQUIPO_INVENTARIO,
                          nombre_servicio="Inventario de Activos", timeout_s=timeout_s,
                          reintentos=reintentos, transporte=transporte)
+
+    def listar_plantas(self) -> list[str]:
+        ruta = "/plantas"
+        try:
+            ids = [str(_primero(planta, CAMPOS_ACTIVO_ID + CAMPOS_PLANTA_ID))
+                   for planta in self._get_paginado(ruta, {}, "plantas")]
+        except (KeyError, TypeError) as exc:
+            raise self._fallo(f"GET {ruta} devolvió una planta sin id ({exc})", exc) from exc
+        return list(dict.fromkeys(ids))  # sin repetidos, en el orden de Inventario
 
     def obtener_activo(self, activo_id: str) -> ActivoInfo:
         ruta = f"/activos/{activo_id}"
@@ -172,39 +219,7 @@ class ClienteTelemetriaHttp(_ClienteHttp):
     def obtener_lecturas(self, planta_id: str, desde: datetime, hasta: datetime) -> LecturasPlanta:
         ruta = f"/telemetria/{planta_id}"
         base = {"desde": desde.isoformat(), "hasta": hasta.isoformat()}
-        lecturas: list[dict[str, Any]] = []
-        offset = 0
-        while True:
-            cuerpo = self._get(ruta, {**base, "limit": PAGINA_TELEMETRIA, "offset": offset})
-            pagina = self._extraer_lista(ruta, cuerpo)
-            lecturas.extend(pagina)
-            offset += len(pagina)
-            if self._es_ultima_pagina(cuerpo, len(pagina), offset):
-                break
-        return self._agrupar(ruta, lecturas)
-
-    @staticmethod
-    def _es_ultima_pagina(cuerpo: Any, recibidas: int, offset: int) -> bool:
-        """Con "total" se sabe exactamente; sin él, una página incompleta indica que no hay más.
-
-        Si el servidor recortó el límite pedido, se usa el "limit" que informa en la respuesta.
-        """
-        if recibidas == 0:
-            return True
-        datos = cuerpo if isinstance(cuerpo, dict) else {}
-        if datos.get("total") is not None:
-            return offset >= int(datos["total"])
-        limite = int(datos.get("limit") or PAGINA_TELEMETRIA)
-        return recibidas < limite
-
-    def _extraer_lista(self, ruta: str, cuerpo: Any) -> list[dict[str, Any]]:
-        if isinstance(cuerpo, list):
-            return cuerpo
-        if isinstance(cuerpo, dict):
-            for nombre in CAMPOS_LISTA:
-                if isinstance(cuerpo.get(nombre), list):
-                    return cuerpo[nombre]
-        raise self._fallo(f"GET {ruta} no devolvió una lista de lecturas")
+        return self._agrupar(ruta, self._get_paginado(ruta, base, "lecturas"))
 
     def _agrupar(self, ruta: str, lecturas: Iterable[dict[str, Any]]) -> LecturasPlanta:
         por_activo: dict[str, list[tuple[float, float]]] = {}
@@ -232,6 +247,7 @@ _TIPOS_SIMULADOS = ("panel_solar", "turbina_eolica", "bateria")
 _PREFIJOS_SIMULADOS = {"panel_solar": "PS", "turbina_eolica": "TE", "bateria": "BT"}
 _CAPACIDAD_SIMULADA_KW = {"panel_solar": 250.0, "turbina_eolica": 500.0, "bateria": 100.0}
 ACTIVOS_POR_PLANTA_SIMULADOS = 6
+PLANTAS_SIMULADAS = ("PL-001", "PL-002", "PL-003")
 INTERVALO_SIMULADO_S = 15 * 60
 
 
@@ -250,6 +266,9 @@ def _activos_simulados(planta_id: str) -> list[ActivoInfo]:
 
 class ClienteInventarioSimulado:
     """Acepta cualquier id con el formato PL-001-PS-01 y deduce planta y tipo del propio id."""
+
+    def listar_plantas(self) -> list[str]:
+        return list(PLANTAS_SIMULADAS)
 
     def obtener_activo(self, activo_id: str) -> ActivoInfo:
         partes = activo_id.rsplit("-", 2)
@@ -321,6 +340,10 @@ class FuenteDatos:
     def close(self) -> None:
         self.inventario.close()
         self.telemetria.close()
+
+    def listar_plantas(self) -> list[str]:
+        """Todas las plantas de Inventario, para cuando la solicitud no trae plantaIds."""
+        return self.inventario.listar_plantas()
 
     def obtener_series(self, planta_ids: list[str], desde: datetime, hasta: datetime) -> list[SerieLecturas]:
         """Una SerieLecturas por activo con lecturas en el rango, lista para el motor de agregación."""

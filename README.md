@@ -68,7 +68,7 @@ index.html        página del contrato publicada en GitHub Pages
 
 ## Ejecución local
 
-> Estado del Avance 1: los cuatro endpoints responden según el contrato. `POST /reportes/generar` registra la ejecución, pero todavía no calcula (devuelve `generados: 0`); el Map-Reduce y los clientes de los Equipos 1 y 2 llegan en el Avance 2.
+> Estado del Avance 2: `POST /reportes/generar` calcula de verdad. Obtiene capacidades (Equipo 1) y lecturas (Equipo 2), ejecuta el Map-Reduce en modo secuencial o paralelo y guarda los agregados, que quedan disponibles en `GET /reportes/generacion`. Mientras los Equipos 1 y 2 no publiquen su servicio, se puede probar con `MODO_SIMULADO=true`.
 
 1. Crear un archivo `.env` en la raíz con estas variables (no se sube al repositorio):
 
@@ -122,6 +122,24 @@ with crear_fuente() as fuente:
     series = fuente.obtener_series(["PL-001"], desde, hasta)   # list[SerieLecturas]
 ```
 
+## Control de sobrecarga
+
+`app/api/admision.py` protege la instancia de 1 GiB. Los tres casos responden `429 SOBRECARGA` con la cabecera `Retry-After`, como pide el contrato:
+
+| Protección | Dónde aplica | Retry-After |
+| --- | --- | --- |
+| Máximo 30 peticiones por minuto por consumidor (`X-Equipo-Consumidor` o, si no viene, la IP), en ventana deslizante | `GET /reportes/generacion` y `POST /reportes/generar` | Segundos hasta que se libera un cupo |
+| Un solo cálculo a la vez (semáforo sin espera) | `POST /reportes/generar` | Lo que le falta al cálculo en curso, estimado con la duración del anterior |
+| Rechazo si la memoria del contenedor supera el 85 % de su límite (cgroup) | `POST /reportes/generar` | `RETRY_AFTER_CALCULO_S` |
+
+`/health` y `/openapi.yaml` no se limitan. El estado es por proceso (uvicorn corre con un solo worker), así que en Kubernetes cada réplica lleva su propio control.
+
+| Variable | Por defecto | Descripción |
+| --- | --- | --- |
+| `LIMITE_PETICIONES_MINUTO` | `30` | Peticiones por minuto por consumidor (`0` lo desactiva) |
+| `MEMORIA_MAX_PORCENTAJE` | `85` | Umbral de memoria para aceptar un cálculo (`0` lo desactiva) |
+| `RETRY_AFTER_CALCULO_S` | `5` | Retry-After cuando no hay una duración previa para estimarlo |
+
 ## Pruebas
 
 ```
@@ -131,7 +149,7 @@ pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-`tests/test_api.py` no necesita base de datos. `tests/test_repositorios.py` se omite si no está definida `TEST_DATABASE_URL` (ver el encabezado del archivo).
+`tests/test_api.py`, `test_admision.py`, `test_generacion.py`, `test_clientes.py` y `test_agregador.py` no necesitan base de datos. `tests/test_repositorios.py` se omite si no está definida `TEST_DATABASE_URL` (ver el encabezado del archivo).
 
 ## Ver el contrato en local
 

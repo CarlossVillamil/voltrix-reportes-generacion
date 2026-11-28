@@ -55,5 +55,13 @@ class Configuracion:
     # Límite del rango desde-hasta de POST /reportes/generar (error RANGO_EXCEDIDO)
     max_dias_rango: int = field(default_factory=lambda: _entero("MAX_DIAS_RANGO", 31))
 
+    # Control de sobrecarga (app/api/admision.py); todos responden 429 SOBRECARGA con Retry-After.
+    # Peticiones por minuto a /reportes/* para cada consumidor (0 lo desactiva)
+    limite_peticiones_minuto: int = field(default_factory=lambda: _entero("LIMITE_PETICIONES_MINUTO", 30))
+    # Porcentaje de memoria del contenedor por encima del cual no se empieza un cálculo (0 lo desactiva)
+    memoria_max_porcentaje: float = field(default_factory=lambda: _decimal("MEMORIA_MAX_PORCENTAJE", 85.0))
+    # Retry-After cuando todavía no se sabe cuánto tarda un cálculo
+    retry_after_calculo_s: int = field(default_factory=lambda: _entero("RETRY_AFTER_CALCULO_S", 5))
+
 
 config = Configuracion()
