@@ -236,14 +236,22 @@ def test_registrar_usa_el_mensaje_de_un_error_de_la_api():
     assert estado_de(eid).mensaje_error == "ErrorConMensaje: Inventario de Activos no respondió."
 
 
-def test_post_generar_registra_la_ejecucion():
-    from app.services import generacion
+def test_post_generar_registra_la_ejecucion(monkeypatch):
+    from app.config import Configuracion
+    from app.services import clientes, generacion
 
+    # Datos simulados de los Equipos 1 y 2; cálculo y base de datos reales
+    monkeypatch.setattr(generacion, "crear_fuente", lambda: clientes.crear_fuente(Configuracion(modo_simulado=True)))
     resultado = generacion.generar(
-        {"desde": INICIO, "hasta": INICIO + timedelta(days=1), "granularidad": "dia", "nivel": "planta"},
+        {"plantaIds": ["PL-001"], "desde": INICIO, "hasta": INICIO + timedelta(days=1),
+         "granularidad": "dia", "nivel": "planta"},
         modo="secuencial", workers=None, request_id="req-post", equipo_consumidor="equipo-7",
     )
+    assert resultado["generados"] == 1
     assert resultado["metricas"]["workers"] == 1
     with database.transaccion() as s:
         [ultima] = ejecuciones.ultimas(s, limit=1)
+        enlazados = s.scalar(text("SELECT count(*) FROM agregado_generacion WHERE ejecucion_id = :id"),
+                             {"id": ultima["id"]})
     assert (ultima["requestId"], ultima["equipoConsumidor"], ultima["estado"]) == ("req-post", "equipo-7", "completado")
+    assert (ultima["generados"], enlazados) == (1, 1)
