@@ -16,13 +16,17 @@ Todo fallo de un servicio ajeno (sin conexión, timeout, 4xx/5xx, cuerpo inesper
 en ErrorApi 502 DEPENDENCIA_FALLIDA, como pide el contrato.
 
 SUPUESTOS SOBRE LOS CONTRATOS DE LOS EQUIPOS 1 Y 2 (ajustar aquí si difieren):
-  * GET {INVENTARIO_URL}/activos/{id}        -> objeto con id, plantaId, tipo y capacidadNominalKw.
-  * GET {INVENTARIO_URL}/plantas             -> plantas con id (o plantaId), paginadas como abajo.
-    Solo se usa cuando POST /reportes/generar llega sin plantaIds ("todas las plantas").
-  * GET {TELEMETRIA_URL}/telemetria/{planta} -> lecturas con activoId, timestamp y potenciaKw,
-    filtradas con ?desde=&hasta= (RFC 3339; desde inclusivo, hasta exclusivo) y paginadas con
-    ?limit= (por defecto 50, máximo 200) y ?offset= (por defecto 0). La respuesta puede ser una
-    lista o un objeto con las lecturas en "datos" (y total/limit/offset, como en la plantilla común).
+CONTRATOS VERIFICADOS (openapi del Equipo 1 v1.0.0 y documentación del Equipo 2 v1.2.0):
+  * GET {INVENTARIO_URL}/activos/{id}        -> Activo: id, plantaId, tipo (panel_solar | turbina |
+    banco_baterias), estado, capacidadNominalKw, actualizadoEn.
+  * GET {INVENTARIO_URL}/plantas             -> PaginaPlantas {datos, total, limit, offset}; cada
+    planta trae id. Solo se usa cuando POST /reportes/generar llega sin plantaIds.
+  * GET {TELEMETRIA_URL}/telemetria/{planta} -> lista JSON (sin envoltorio) de lecturas con plantaId,
+    activoId, fechaHora, metrica, valor, unidad (y estadoReportado opcional). Filtros ?desde=&hasta=
+    (desde inclusivo, hasta exclusivo), ?metrica= (coincidencia exacta; aquí "potencia"),
+    ?limit= (50 por defecto, máx. 200) y ?offset=. Si quedan más resultados la respuesta trae la
+    cabecera X-Next-Offset con el offset de la siguiente página.
+  * "valor" llega en la "unidad" indicada (p. ej. W); aquí se convierte a kW.
   Los nombres de campo aceptados están en las tuplas CAMPOS_* de abajo.
 """
 
@@ -54,8 +58,13 @@ CAMPOS_TIPO = ("tipo", "tipoActivo")
 CAMPOS_CAPACIDAD = ("capacidadNominalKw",)
 CAMPOS_LISTA = ("datos", "lecturas", "items")
 CAMPOS_LECTURA_ACTIVO = ("activoId",)
-CAMPOS_LECTURA_TIEMPO = ("timestamp", "instante", "fecha")
-CAMPOS_LECTURA_POTENCIA = ("potenciaKw", "potencia")
+CAMPOS_LECTURA_TIEMPO = ("fechaHora",)
+CAMPOS_LECTURA_VALOR = ("valor",)
+CAMPOS_LECTURA_UNIDAD = ("unidad",)
+
+# Métrica de Telemetría (Equipo 2) que contiene la potencia y factores para llevar su unidad a kW
+METRICA_POTENCIA = "potencia"
+UNIDAD_A_KW = {"W": 0.001, "kW": 1.0, "MW": 1000.0}
 
 # Límite máximo de lecturas por página que acepta Telemetría (Equipo 2); por defecto ellos usan 50
 PAGINA_TELEMETRIA = 200
@@ -119,6 +128,9 @@ class _ClienteHttp:
         self._http.close()
 
     def _get(self, ruta: str, params: dict[str, Any] | None = None) -> Any:
+        return self._get_con_cabeceras(ruta, params)[0]
+
+    def _get_con_cabeceras(self, ruta: str, params: dict[str, Any] | None = None) -> tuple[Any, httpx.Headers]:
         etiqueta = f"GET {ruta}"
         cabeceras = {"X-Equipo-Consumidor": EQUIPO_PROPIO, "X-Request-Id": request_id_actual()}
         try:
@@ -131,7 +143,7 @@ class _ClienteHttp:
         if respuesta.status_code >= 400:
             raise self._fallo(f"{etiqueta} respondió {respuesta.status_code}")
         try:
-            return respuesta.json()
+            return respuesta.json(), respuesta.headers
         except ValueError as exc:
             raise self._fallo(f"{etiqueta} no devolvió JSON válido", exc) from exc
 
@@ -144,26 +156,36 @@ class _ClienteHttp:
         elementos: list[dict[str, Any]] = []
         offset = 0
         while True:
-            cuerpo = self._get(ruta, {**params, "limit": PAGINA_TELEMETRIA, "offset": offset})
+            cuerpo, cabeceras = self._get_con_cabeceras(ruta, {**params, "limit": PAGINA_TELEMETRIA, "offset": offset})
             pagina = self._extraer_lista(ruta, cuerpo, que)
             elementos.extend(pagina)
-            offset += len(pagina)
-            if self._es_ultima_pagina(cuerpo, len(pagina), offset):
+            siguiente = self._siguiente_offset(cabeceras, cuerpo, len(pagina), offset + len(pagina))
+            if siguiente is None or siguiente <= offset:  # el segundo caso evita un bucle infinito
                 return elementos
+            offset = siguiente
 
     @staticmethod
-    def _es_ultima_pagina(cuerpo: Any, recibidas: int, offset: int) -> bool:
-        """Con "total" se sabe exactamente; sin él, una página incompleta indica que no hay más.
+    def _siguiente_offset(cabeceras: httpx.Headers, cuerpo: Any, recibidas: int, avance: int) -> int | None:
+        """Offset de la siguiente página, o None si esta era la última.
 
-        Si el servidor recortó el límite pedido, se usa el "limit" que informa en la respuesta.
+        Orden de preferencia: cabecera X-Next-Offset (Equipo 2; solo aparece si hay más), luego
+        "total" del cuerpo (Equipo 1) y, sin nada de eso, una página incompleta indica el final.
         """
         if recibidas == 0:
-            return True
+            return None
+        if cabeceras.get("X-Next-Offset") is not None:
+            try:
+                return int(cabeceras["X-Next-Offset"])
+            except ValueError:
+                return avance
         datos = cuerpo if isinstance(cuerpo, dict) else {}
         if datos.get("total") is not None:
-            return offset >= int(datos["total"])
+            return avance if avance < int(datos["total"]) else None
+        if isinstance(cuerpo, list):
+            # Lista sin cabecera: el Equipo 2 ya omitió X-Next-Offset porque no quedan más
+            return None
         limite = int(datos.get("limit") or PAGINA_TELEMETRIA)
-        return recibidas < limite
+        return avance if recibidas >= limite else None
 
     def _extraer_lista(self, ruta: str, cuerpo: Any, que: str = "lecturas") -> list[dict[str, Any]]:
         if isinstance(cuerpo, list):
@@ -218,18 +240,23 @@ class ClienteTelemetriaHttp(_ClienteHttp):
 
     def obtener_lecturas(self, planta_id: str, desde: datetime, hasta: datetime) -> LecturasPlanta:
         ruta = f"/telemetria/{planta_id}"
-        base = {"desde": desde.isoformat(), "hasta": hasta.isoformat()}
+        base = {"desde": desde.isoformat(), "hasta": hasta.isoformat(), "metrica": METRICA_POTENCIA}
         return self._agrupar(ruta, self._get_paginado(ruta, base, "lecturas"))
 
     def _agrupar(self, ruta: str, lecturas: Iterable[dict[str, Any]]) -> LecturasPlanta:
         por_activo: dict[str, list[tuple[float, float]]] = {}
         try:
             for lectura in lecturas:
+                if lectura.get("metrica", METRICA_POTENCIA) != METRICA_POTENCIA:
+                    continue  # por si el servidor ignora el filtro ?metrica=
                 activo_id = str(_primero(lectura, CAMPOS_LECTURA_ACTIVO))
                 instante = datetime.fromisoformat(str(_primero(lectura, CAMPOS_LECTURA_TIEMPO)))
                 if instante.tzinfo is None:
-                    raise ValueError("timestamp sin zona horaria")
-                potencia = float(_primero(lectura, CAMPOS_LECTURA_POTENCIA))
+                    raise ValueError("fechaHora sin zona horaria")
+                unidad = str(_primero(lectura, CAMPOS_LECTURA_UNIDAD))
+                if unidad not in UNIDAD_A_KW:
+                    raise ValueError(f"unidad de potencia desconocida: {unidad}")
+                potencia = float(_primero(lectura, CAMPOS_LECTURA_VALOR)) * UNIDAD_A_KW[unidad]
                 por_activo.setdefault(activo_id, []).append((instante.timestamp(), potencia))
         except (KeyError, TypeError, ValueError) as exc:
             raise self._fallo(f"GET {ruta} devolvió una lectura inválida ({exc})", exc) from exc
@@ -243,9 +270,9 @@ class ClienteTelemetriaHttp(_ClienteHttp):
 
 # ------------------------------------------------------------------ modo simulado
 
-_TIPOS_SIMULADOS = ("panel_solar", "turbina_eolica", "bateria")
-_PREFIJOS_SIMULADOS = {"panel_solar": "PS", "turbina_eolica": "TE", "bateria": "BT"}
-_CAPACIDAD_SIMULADA_KW = {"panel_solar": 250.0, "turbina_eolica": 500.0, "bateria": 100.0}
+_TIPOS_SIMULADOS = ("panel_solar", "turbina", "banco_baterias")
+_PREFIJOS_SIMULADOS = {"panel_solar": "PS", "turbina": "TB", "banco_baterias": "BB"}
+_CAPACIDAD_SIMULADA_KW = {"panel_solar": 250.0, "turbina": 500.0, "banco_baterias": 100.0}
 ACTIVOS_POR_PLANTA_SIMULADOS = 6
 PLANTAS_SIMULADAS = ("PL-001", "PL-002", "PL-003")
 INTERVALO_SIMULADO_S = 15 * 60
@@ -303,7 +330,7 @@ class ClienteTelemetriaSimulado:
             rng = np.random.default_rng(semilla + int(inicio))
             if activo.tipo_activo == "panel_solar":
                 perfil = np.sin(np.clip((hora_local - 6.0) / 12.0, 0.0, 1.0) * np.pi)
-            elif activo.tipo_activo == "turbina_eolica":
+            elif activo.tipo_activo == "turbina":
                 perfil = 0.45 + 0.25 * np.sin(hora_local / 3.0)
             else:
                 perfil = 0.5 + 0.5 * np.sin(hora_local / 6.0)

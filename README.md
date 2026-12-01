@@ -80,6 +80,8 @@ index.html        página del contrato publicada en GitHub Pages
    # MODO_SIMULADO=true   # trabajar sin los Equipos 1 y 2 (ver "Clientes de los Equipos 1 y 2")
    ```
 
+   URLs vigentes (también en el ConfigMap de `k8s/`): Equipo 1 `http://inventario-voltrix.duckdns.org:7060`, Equipo 2 `http://18.188.183.183:8080`. Para comprobar el consumo real y guardar la evidencia: `python infra/probar-equipos.py > infra/evidencia/avance2/06-consumo-real.txt`.
+
 2. Levantar los servicios:
 
    ```
