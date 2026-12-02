@@ -19,7 +19,12 @@ def calcular_secuencial(
     for serie in series:
         for particion in particionar_serie(serie, desde, hasta, granularidad):
             resultado = integrar_particion(
-                particion.timestamps_epoch, particion.potencias_kw, particion.n_reales
+                particion.timestamps_epoch,
+                particion.potencias_kw,
+                particion.n_reales,
+                inicio_epoch=particion.periodo_inicio.timestamp(),
+                fin_epoch=particion.periodo_fin.timestamp(),
+                desfase=particion.desfase,
             )
             parciales.append((particion, resultado))
 

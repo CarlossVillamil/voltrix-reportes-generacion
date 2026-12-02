@@ -52,6 +52,13 @@ class Configuracion:
     # Procesamiento: en EC2 (1 GiB) docker-compose fija MAX_WORKERS=2
     max_workers: int = field(default_factory=lambda: _entero("MAX_WORKERS", os.cpu_count() or 1))
 
+    # Hueco máximo entre dos lecturas de un activo que todavía se integra. Uno mayor se toma como
+    # falta de datos y no suma energía. Telemetría (Equipo 2) envía una lectura por hora, así que
+    # 120 min tolera una lectura perdida.
+    max_hueco_lecturas_s: float = field(
+        default_factory=lambda: _decimal("MAX_HUECO_LECTURAS_MIN", 120.0) * 60.0
+    )
+
     # Límite del rango desde-hasta de POST /reportes/generar (error RANGO_EXCEDIDO)
     max_dias_rango: int = field(default_factory=lambda: _entero("MAX_DIAS_RANGO", 31))
 
