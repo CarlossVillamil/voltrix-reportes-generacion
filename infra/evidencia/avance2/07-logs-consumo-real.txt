@@ -1,0 +1,38 @@
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     10.42.0.1:55476 - "GET /health HTTP/1.1" 503 Service Unavailable
+INFO:     10.42.0.1:59500 - "GET /health HTTP/1.1" 503 Service Unavailable
+INFO:     10.42.0.1:59504 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:59512 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:60290 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:45286 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:45810 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:35394 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:57410 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:60322 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:49654 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:35632 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:55960 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:59222 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:41280 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:60146 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:57756 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:32776 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:42210 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:35912 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:35790 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:48374 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:49010 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:57244 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:43044 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45766 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:52618 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:35160 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:41176 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:48072 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:54128 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:59666 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:43644 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.42.0.1:56674 - "GET /health HTTP/1.1" 200 OK
