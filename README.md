@@ -112,6 +112,7 @@ La API queda publicada en el puerto **8080**. La base de datos no publica puerto
 | `MODO_SIMULADO` | `false` | Con `true` no se hace ninguna llamada HTTP: se usan datos sintéticos deterministas (6 activos por planta, lecturas cada 15 min) |
 | `CLIENTES_TIMEOUT_S` | `10` | Tiempo máximo de cada llamada |
 | `CLIENTES_REINTENTOS` | `2` | Reintentos si falla la conexión |
+| `MAX_HUECO_LECTURAS_MIN` | `120` | Hueco máximo entre dos lecturas de un activo que todavía se integra. Uno mayor se toma como falta de datos y no suma energía (Telemetría envía una lectura por hora) |
 
 Si no es modo simulado y falta una URL, o si un equipo no responde, la API devuelve `502 DEPENDENCIA_FALLIDA`. Uso desde la capa de negocio:
 

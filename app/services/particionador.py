@@ -15,12 +15,22 @@ _DURACION_FIJA = {
 
 @dataclass(frozen=True)
 class Particion:
+    """Lecturas de un activo en un periodo [periodo_inicio, periodo_fin).
+
+    timestamps_epoch/potencias_kw traen, además de las lecturas del periodo, las de borde: la
+    última anterior al periodo (si existe, y entonces desfase = 1) y la primera posterior (si
+    existe). Las de borde solo sirven para estimar la potencia justo en el inicio y el fin del
+    periodo; no se cuentan en los estadísticos. Las lecturas reales son
+    potencias_kw[desfase:desfase + n_reales].
+    """
+
     activo: ActivoInfo
     periodo_inicio: datetime
     periodo_fin: datetime
     timestamps_epoch: np.ndarray
     potencias_kw: np.ndarray
     n_reales: int
+    desfase: int = 0
 
 
 def _siguiente_periodo(inicio: datetime, granularidad: str) -> datetime:
@@ -60,21 +70,19 @@ def particionar_serie(
         if n_reales == 0:
             continue
 
-        if b < timestamps.shape[0]:
-            ts_particion = np.concatenate([timestamps[a:b], timestamps[b : b + 1]])
-            pot_particion = np.concatenate([potencias[a:b], potencias[b : b + 1]])
-        else:
-            ts_particion = timestamps[a:b]
-            pot_particion = potencias[a:b]
+        # Lecturas de borde: la anterior al periodo (a - 1) y la siguiente (b), si existen
+        desde_i = max(a - 1, 0)
+        hasta_i = min(b + 1, timestamps.shape[0])
 
         particiones.append(
             Particion(
                 activo=serie.activo,
                 periodo_inicio=periodo_inicio,
                 periodo_fin=periodo_fin,
-                timestamps_epoch=ts_particion,
-                potencias_kw=pot_particion,
+                timestamps_epoch=timestamps[desde_i:hasta_i],
+                potencias_kw=potencias[desde_i:hasta_i],
                 n_reales=n_reales,
+                desfase=a - desde_i,
             )
         )
     return particiones
