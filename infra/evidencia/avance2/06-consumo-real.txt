@@ -1,0 +1,39 @@
+Prueba 2026-12-01T23:31:30.044316+00:00
+Equipo 1: http://inventario-voltrix.duckdns.org:7060
+Equipo 2: http://18.188.183.183:8080
+
+== Equipo 1 - Inventario ==
+200  GET http://inventario-voltrix.duckdns.org:7060/health  (326 ms)  X-Request-Id=82a549eb-4ea9-4bae-b055-e3053549e3ff
+  OK     health del Equipo 1
+200  GET http://inventario-voltrix.duckdns.org:7060/plantas?limit=5  (220 ms)  X-Request-Id=0567fbc4-3ec3-470c-ad0b-57132c7b4daf
+  OK     GET /plantas existe y devuelve {datos,total,limit,offset}
+  total de plantas: 80; primera: PL-001
+200  GET http://inventario-voltrix.duckdns.org:7060/activos?plantaId=PL-001&limit=5  (193 ms)  X-Request-Id=b56b8523-abe2-42ba-883a-0b7d89358189
+  OK     GET /activos?plantaId=PL-001
+200  GET http://inventario-voltrix.duckdns.org:7060/activos/PL-001-BB-01  (202 ms)  X-Request-Id=1946b29c-9d4f-4e7c-bc9e-34b7e509ea0f
+  OK     GET /activos/PL-001-BB-01 trae ['capacidadNominalKw', 'id', 'plantaId', 'tipo']
+   {'id': 'PL-001-BB-01', 'plantaId': 'PL-001', 'tipo': 'banco_baterias', 'estado': 'operativo', 'capacidadNominalKw': 30, 'fechaInstalacion': '2025-03-14', 'actualizadoEn': '2026-11-19T13:00:00Z'}
+404  GET http://inventario-voltrix.duckdns.org:7060/activos/NO-EXISTE-999  (201 ms)  X-Request-Id=967c3591-5db4-41f3-9f90-f3220458d1c9
+  OK     activo inexistente responde 404
+
+== Equipo 2 - Telemetria ==
+200  GET http://18.188.183.183:8080/health  (190 ms)  X-Request-Id=8417ee77-a08b-48bd-a647-7645fc75a22a
+  OK     health del Equipo 2
+200  GET http://18.188.183.183:8080/telemetria/PL-001?limit=3  (213 ms)  X-Request-Id=ae31351f-c995-4db8-8b0c-fa64d5dec144  X-Next-Offset=3
+  OK     GET /telemetria/PL-001 devuelve una lista
+  OK     lectura con ['activoId', 'fechaHora', 'metrica', 'plantaId', 'unidad', 'valor']
+  ejemplo: {'plantaId': 'PL-001', 'activoId': 'PL-001-PS-07', 'fechaHora': '2026-11-18T15:30:00Z', 'metrica': 'potencia', 'valor': 0.0, 'unidad': 'W', 'estadoReportado': 'fuera_de_servicio'}
+200  GET http://18.188.183.183:8080/telemetria/PL-001?metrica=potencia&limit=3  (201 ms)  X-Request-Id=3ba34351-70c7-4140-ab9f-0d0eae89729c  X-Next-Offset=3
+  OK     filtro metrica=potencia
+200  GET http://18.188.183.183:8080/telemetria/PL-001?desde=2026-11-18T15%3A30%3A00Z&hasta=2026-11-18T15%3A31%3A00Z&limit=3  (209 ms)  X-Request-Id=c90a339e-1b8d-431e-b67d-6c1af9a1b83a  X-Next-Offset=3
+  OK     desde es inclusivo (devuelve la lectura del instante inicial)
+200  GET http://18.188.183.183:8080/telemetria/PL-001?desde=2026-11-18T15%3A29%3A00Z&hasta=2026-11-18T15%3A30%3A00Z&limit=3  (208 ms)  X-Request-Id=720a6e2d-aaf5-4c78-9daa-a9742432fe7d
+  OK     hasta es exclusivo
+400  GET http://18.188.183.183:8080/telemetria/PL-001?desde=2026-11-18T15%3A30%3A00Z&hasta=2026-11-18T15%3A30%3A00Z  (203 ms)  X-Request-Id=7ee4949d-597d-4201-b150-49cac853da7b
+  OK     desde igual a hasta responde 400
+200  GET http://18.188.183.183:8080/telemetria/PL-001?limit=3&offset=3  (195 ms)  X-Request-Id=b1203b9c-3f11-4e8f-8b0c-0a2000930572  X-Next-Offset=6
+  OK     segunda pagina con X-Next-Offset
+400  GET http://18.188.183.183:8080/telemetria/PL-001?desde=no-es-fecha  (196 ms)  X-Request-Id=95ae0ee5-bb86-48cf-919b-539aa4094638
+  OK     fecha invalida responde 400 SOLICITUD_INVALIDA
+
+Resultado: TODO OK

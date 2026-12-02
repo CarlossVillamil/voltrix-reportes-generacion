@@ -31,8 +31,10 @@ def transporte(manejador) -> httpx.MockTransport:
 
 
 def lectura(activo: str, hora: int, kw: float) -> dict:
+    """Lectura con el formato real del Equipo 2 (la potencia llega en W)."""
     instante = datetime(2026, 11, 1, hora, tzinfo=BOGOTA).isoformat()
-    return {"activoId": activo, "timestamp": instante, "potenciaKw": kw}
+    return {"plantaId": activo.rsplit("-", 2)[0], "activoId": activo, "fechaHora": instante,
+            "metrica": "potencia", "valor": kw * 1000.0, "unidad": "W"}
 
 
 # ------------------------------------------------------------------ Inventario (Equipo 1)
@@ -45,7 +47,7 @@ def test_inventario_lee_activo_y_envia_cabeceras():
         vistas["url"] = str(peticion.url)
         vistas["cabeceras"] = peticion.headers
         return httpx.Response(200, json={"id": "PL-001-PS-01", "plantaId": "PL-001",
-                                         "tipo": "panel_solar", "capacidadNominalKw": 250})
+                                         "tipo": "panel_solar", "estado": "operativo", "capacidadNominalKw": 250})
 
     cliente = ClienteInventarioHttp("http://inventario:9000/", transporte=transporte(responder))
     activo = cliente.obtener_activo("PL-001-PS-01")
@@ -97,7 +99,7 @@ def test_telemetria_agrupa_por_activo_y_ordena_por_tiempo():
         vistas["params"] = dict(peticion.url.params)
         # desordenadas a propósito
         return httpx.Response(200, json=[lectura("PL-001-PS-01", 12, 200.0), lectura("PL-001-PS-01", 10, 100.0),
-                                         lectura("PL-001-TE-02", 10, 300.0)])
+                                         lectura("PL-001-TB-02", 10, 300.0)])
 
     cliente = ClienteTelemetriaHttp("http://telemetria:9001", transporte=transporte(responder))
     lecturas = cliente.obtener_lecturas("PL-001", DESDE, HASTA)
@@ -105,79 +107,61 @@ def test_telemetria_agrupa_por_activo_y_ordena_por_tiempo():
     assert vistas["ruta"] == "/telemetria/PL-001"
     assert vistas["params"]["desde"] == DESDE.isoformat()
     assert vistas["params"]["hasta"] == HASTA.isoformat()
+    assert vistas["params"]["metrica"] == "potencia"
     instantes, potencias = lecturas["PL-001-PS-01"]
     assert list(potencias) == [100.0, 200.0]
     assert instantes[0] < instantes[1]
-    assert list(lecturas["PL-001-TE-02"][1]) == [300.0]
+    assert list(lecturas["PL-001-TB-02"][1]) == [300.0]
 
 
-def test_telemetria_sigue_la_paginacion():
-    paginas = [
-        {"datos": [lectura("PL-001-PS-01", 10, 1.0), lectura("PL-001-PS-01", 11, 2.0)], "total": 3},
-        {"datos": [lectura("PL-001-PS-01", 12, 3.0)], "total": 3},
-    ]
-    offsets = []
+def test_telemetria_sigue_la_paginacion_con_x_next_offset():
+    todas = [lectura("PL-001-PS-01", 10 + i, float(i)) for i in range(5)]
+    visto = []
 
     def responder(peticion: httpx.Request) -> httpx.Response:
         offset = int(peticion.url.params["offset"])
-        offsets.append(offset)
-        return httpx.Response(200, json=paginas[0 if offset == 0 else 1])
+        limite = 2  # el servidor recorta el límite pedido
+        visto.append(offset)
+        cabeceras = {"X-Next-Offset": str(offset + limite)} if offset + limite < len(todas) else {}
+        return httpx.Response(200, json=todas[offset:offset + limite], headers=cabeceras)
 
     cliente = ClienteTelemetriaHttp("http://telemetria", transporte=transporte(responder))
     lecturas = cliente.obtener_lecturas("PL-001", DESDE, HASTA)
 
-    assert offsets == [0, 2]
-    assert list(lecturas["PL-001-PS-01"][1]) == [1.0, 2.0, 3.0]
+    assert visto == [0, 2, 4]
+    assert list(lecturas["PL-001-PS-01"][1]) == [0.0, 1.0, 2.0, 3.0, 4.0]
 
 
-def test_telemetria_pagina_con_el_limite_maximo_de_200():
+def test_telemetria_pide_el_limite_maximo_de_200_y_se_detiene_sin_x_next_offset():
     vistas = []
 
     def responder(peticion: httpx.Request) -> httpx.Response:
         vistas.append((int(peticion.url.params["limit"]), int(peticion.url.params["offset"])))
-        return httpx.Response(200, json=[])
+        return httpx.Response(200, json=[lectura("PL-001-PS-01", 10, 1.0)])  # sin X-Next-Offset: última
 
     ClienteTelemetriaHttp("http://telemetria", transporte=transporte(responder)).obtener_lecturas("PL-001", DESDE, HASTA)
     assert vistas == [(200, 0)]
 
 
-def test_telemetria_sin_total_sigue_hasta_una_pagina_incompleta():
-    """Si el Equipo 2 no devuelve "total", una página llena (200) obliga a pedir la siguiente."""
-    horas = [datetime(2026, 11, 1, tzinfo=BOGOTA) + timedelta(minutes=15 * i) for i in range(250)]
-    todas = [{"activoId": "PL-001-PS-01", "timestamp": h.isoformat(), "potenciaKw": float(i)}
-             for i, h in enumerate(horas)]
-    offsets = []
-
-    def responder(peticion: httpx.Request) -> httpx.Response:
-        limite, offset = int(peticion.url.params["limit"]), int(peticion.url.params["offset"])
-        offsets.append(offset)
-        return httpx.Response(200, json={"datos": todas[offset:offset + limite]})  # sin total
-
-    lecturas = ClienteTelemetriaHttp("http://telemetria", transporte=transporte(responder)).obtener_lecturas(
-        "PL-001", DESDE, HASTA)
-    assert offsets == [0, 200]
-    assert len(lecturas["PL-001-PS-01"][1]) == 250
-
-
-def test_telemetria_usa_el_limit_que_informa_el_servidor():
-    """Si el servidor recorta el límite (p. ej. a 50), una página de 50 no es la última."""
-    todas = [lectura("PL-001-PS-01", 10 + i % 12, float(i)) for i in range(120)]
-    offsets = []
-
-    def responder(peticion: httpx.Request) -> httpx.Response:
-        offset = int(peticion.url.params["offset"])
-        offsets.append(offset)
-        return httpx.Response(200, json={"datos": todas[offset:offset + 50], "limit": 50, "offset": offset})
-
-    ClienteTelemetriaHttp("http://telemetria", transporte=transporte(responder)).obtener_lecturas("PL-001", DESDE, HASTA)
-    assert offsets == [0, 50, 100]
+def test_telemetria_convierte_unidades_a_kw_y_omite_otras_metricas():
+    datos = [
+        {**lectura("PL-001-PS-01", 10, 0.0), "valor": 1500, "unidad": "W"},
+        {**lectura("PL-001-PS-01", 11, 0.0), "valor": 2.5, "unidad": "kW"},
+        {**lectura("PL-001-PS-01", 12, 0.0), "valor": 0.003, "unidad": "MW"},
+        {**lectura("PL-001-TB-02", 10, 0.0), "metrica": "velocidad_viento", "valor": 9, "unidad": "m/s"},
+    ]
+    cliente = ClienteTelemetriaHttp("http://telemetria", transporte=transporte(lambda _: httpx.Response(200, json=datos)))
+    lecturas = cliente.obtener_lecturas("PL-001", DESDE, HASTA)
+    assert list(lecturas["PL-001-PS-01"][1]) == pytest.approx([1.5, 2.5, 3.0])
+    assert "PL-001-TB-02" not in lecturas
 
 
 @pytest.mark.parametrize("respuesta", [
     httpx.Response(502, json={}),
     httpx.Response(200, json={"algo": "raro"}),
-    httpx.Response(200, json=[{"activoId": "A", "timestamp": "2026-11-01T10:00:00", "potenciaKw": 1}]),  # sin zona
-    httpx.Response(200, json=[{"activoId": "A", "timestamp": "2026-11-01T10:00:00-05:00"}]),  # sin potencia
+    httpx.Response(200, json=[{"activoId": "A", "fechaHora": "2026-11-01T10:00:00", "valor": 1, "unidad": "W"}]),  # sin zona
+    httpx.Response(200, json=[{"activoId": "A", "fechaHora": "2026-11-01T10:00:00-05:00", "unidad": "W"}]),  # sin valor
+    httpx.Response(200, json=[{"activoId": "A", "fechaHora": "2026-11-01T10:00:00-05:00", "valor": 1, "unidad": "BTU"}]),
 ])
 def test_telemetria_respuestas_malas_son_dependencia_fallida(respuesta):
     cliente = ClienteTelemetriaHttp("http://telemetria", transporte=transporte(lambda _: respuesta))
@@ -195,7 +179,7 @@ def test_fuente_real_combina_telemetria_e_inventario():
     def inventario(peticion: httpx.Request) -> httpx.Response:
         llamadas_inventario.append(peticion.url.path)
         return httpx.Response(200, json={"id": "PL-001-PS-01", "plantaId": "PL-001",
-                                         "tipo": "panel_solar", "capacidadNominalKw": 250})
+                                         "tipo": "panel_solar", "estado": "operativo", "capacidadNominalKw": 250})
 
     def telemetria(_: httpx.Request) -> httpx.Response:
         return httpx.Response(200, json=[lectura("PL-001-PS-01", 10, 100.0), lectura("PL-001-PS-01", 11, 120.0)])

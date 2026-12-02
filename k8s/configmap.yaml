@@ -5,10 +5,13 @@ metadata:
   name: api-reportes-config
   namespace: voltrix-reportes
 data:
-  # Sin URLs reales de los Equipos 1 y 2: datos sinteticos
-  MODO_SIMULADO: "true"
-  INVENTARIO_URL: ""
-  TELEMETRIA_URL: ""
+  # Consumo real de los Equipos 1 y 2 (MODO_SIMULADO "true" volveria a datos sinteticos).
+  # Las URLs vigentes estan en la hoja Coordinacion_Voltrix; si cambian, se actualizan aqui.
+  MODO_SIMULADO: "false"
+  # Equipo 1 - Inventario de Activos
+  INVENTARIO_URL: "http://inventario-voltrix.duckdns.org:7060"
+  # Equipo 2 - Telemetria de Plantas
+  TELEMETRIA_URL: "http://18.188.183.183:8080"
   # Procesos del Map-Reduce por pod
   MAX_WORKERS: "2"
   # 5 conexiones por pod x 2 replicas = 10 de las 20 que acepta PostgreSQL
