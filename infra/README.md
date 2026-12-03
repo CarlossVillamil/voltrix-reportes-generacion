@@ -82,7 +82,7 @@ terraform init
 terraform validate
 ```
 
-`terraform plan` y `apply` necesitan credenciales de la cuenta de AWS del equipo. **No ejecutar `apply` sin hablarlo con Sebastián**: crea una instancia nueva, no modifica la que está en 18.222.190.108.
+`terraform plan` y `apply` necesitan credenciales de la cuenta de AWS del equipo. **No ejecutar `apply` sin hablarlo con Sebastián**: crea una instancia nueva, no modifica la que está en 3.139.135.2.
 
 ## Evidencia para el informe
 
