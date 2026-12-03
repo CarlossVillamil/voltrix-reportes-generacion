@@ -1,0 +1,58 @@
+Fecha: mie 02/12/2026 19:06 (hora de Colombia)
+Cluster recreado el 02/12/2026 con la API de main (PR #9, #10, #11) y el ConfigMap con MODO_SIMULADO=false
+
+> POST http://api-reportes/reportes/generar  [X-Equipo-Consumidor: equipo-5]
+  {"plantaIds":["PL-001"],"desde":"2026-11-18T00:00:00-05:00","hasta":"2026-11-25T00:00:00-05:00"}
+{"generados":1,"metricas":{"modo":"paralelo","workers":2,"elementos":4,"duracionMs":38}}
+
+> kubectl logs -n voltrix-reportes -l app=api-reportes --prefix --tail 25
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:56220 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:56228 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:38084 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:52322 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:50914 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:39944 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:50478 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:49140 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:57642 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:43856 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:58486 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:39622 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:52264 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:43724 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:60808 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:54514 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:43528 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:51418 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:55018 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:48170 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:36062 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:55090 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:44246 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:40902 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-9cfkm/api] INFO:     10.42.0.1:33806 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-cbc4c/api] INFO:     10.42.0.1:34176 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-cbc4c/api] INFO:     10.42.0.1:48776 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-cbc4c/api] INFO:     10.42.0.1:60134 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-cbc4c/api] 2026-12-03 00:06:30,343 INFO httpx HTTP Request: GET http://18.188.183.183:8080/telemetria/PL-001?desde=2026-11-18T00%3A00%3A00-05%3A00&hasta=2026-11-25T00%3A00%3A00-05%3A00&metrica=potencia&limit=200&offset=0 "HTTP/1.1 200 OK"
+[pod/api-reportes-79444cbc44-cbc4c/api] 2026-12-03 00:06:30,709 INFO httpx HTTP Request: GET http://inventario-voltrix.duckdns.org:7060/activos/PL-001-PS-07 "HTTP/1.1 200 OK"
+[pod/api-reportes-79444cbc44-cbc4c/api] 2026-12-03 00:06:30,772 INFO reportes.generacion ejecución 2: 1 plantas, 1 series, 4 lecturas, 1 agregados; modo=paralelo workers=2 obtención=931 ms cálculo=38 ms total=993 ms
+[pod/api-reportes-79444cbc44-cbc4c/api] 2026-12-03 00:06:30,776 INFO reportes.acceso requestId=32ba5249-61e1-4589-9de2-d2b725aa9ab6 equipo=equipo-5 POST /reportes/generar -> 200 1004ms
+[pod/api-reportes-79444cbc44-cbc4c/api] INFO:     10.42.0.5:56766 - "POST /reportes/generar HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-cbc4c/api] INFO:     10.42.0.1:59392 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-cbc4c/api] INFO:     10.42.0.1:60192 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-cbc4c/api] INFO:     10.42.0.1:36116 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-cbc4c/api] INFO:     10.42.0.1:55610 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-cbc4c/api] INFO:     10.42.0.1:43948 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-cbc4c/api] INFO:     10.42.0.1:41762 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-cbc4c/api] INFO:     10.42.0.1:34278 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-cbc4c/api] INFO:     10.42.0.1:48948 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-cbc4c/api] INFO:     10.42.0.1:51246 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-cbc4c/api] INFO:     10.42.0.1:39940 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-cbc4c/api] INFO:     10.42.0.1:46860 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-cbc4c/api] INFO:     10.42.0.1:36172 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-cbc4c/api] INFO:     10.42.0.1:59710 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-cbc4c/api] INFO:     10.42.0.1:54816 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-cbc4c/api] INFO:     10.42.0.1:52394 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-cbc4c/api] INFO:     10.42.0.1:60216 - "GET /health HTTP/1.1" 200 OK
+[pod/api-reportes-79444cbc44-cbc4c/api] INFO:     10.42.0.1:38628 - "GET /health HTTP/1.1" 200 OK
