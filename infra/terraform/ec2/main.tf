@@ -1,5 +1,5 @@
 # Instancia EC2 de la API de reportes (AWS real)
-# Ojo: apply crea una instancia nueva, no toca la actual (18.222.190.108)
+# Ojo: apply crea una instancia nueva, no toca la actual (3.139.135.2)
 
 terraform {
   required_version = ">= 1.6"
