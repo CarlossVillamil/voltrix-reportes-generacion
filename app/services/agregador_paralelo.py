@@ -67,12 +67,17 @@ def calcular_paralelo(
     lotes = _dividir_en_lotes(series, workers)
 
     with ProcessPoolExecutor(max_workers=workers) as executor:
+        # chunksize=1: cada elemento de `lotes` ya es un lote completo para un
+        # worker (ver _dividir_en_lotes); un chunksize mayor agruparía varios
+        # lotes en un mismo paquete de IPC y los procesaría en el mismo
+        # worker en vez de repartirlos, perdiendo el paralelismo.
         resultados_por_lote = executor.map(
             _procesar_lote,
             lotes,
             [desde] * len(lotes),
             [hasta] * len(lotes),
             [granularidad] * len(lotes),
+            chunksize=1,
         )
         parciales = [item for lote_resultado in resultados_por_lote for item in lote_resultado]
 
