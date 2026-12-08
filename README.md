@@ -152,7 +152,24 @@ pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-`tests/test_api.py`, `test_admision.py`, `test_generacion.py`, `test_clientes.py` y `test_agregador.py` no necesitan base de datos. `tests/test_repositorios.py` se omite si no está definida `TEST_DATABASE_URL` (ver el encabezado del archivo).
+`tests/test_api.py`, `test_admision.py`, `test_generacion.py`, `test_clientes.py`, `test_agregador.py` y `test_integracion.py` no necesitan base de datos. `tests/test_repositorios.py` se omite si no está definida `TEST_DATABASE_URL` (ver el encabezado del archivo).
+
+## Benchmarks (secuencial vs. paralelo)
+
+`benchmark/ejecutar_benchmark.py` mide el motor de agregación de principio a fin: genera datos sintéticos para los tres escenarios del informe (E1: 7 días, E2: 30 días, E3: 90 días; 80 plantas × 10 activos/planta), corre el modo secuencial y el paralelo con 1, 2, 4 y 8 workers (una corrida de calentamiento descartada + 5 corridas medidas, reportando la mediana), y calcula speedup y eficiencia.
+
+```
+pip install -r requirements-dev.txt   # incluye matplotlib, solo para las gráficas
+python -m benchmark.ejecutar_benchmark
+```
+
+Cada corrida crea una carpeta con fecha y hora en `benchmark/resultados/` con:
+
+- `benchmark_entrega_final.csv`: una fila por (escenario, modo, workers), con la mediana, las 5 duraciones individuales, speedup y eficiencia.
+- `tiempo_vs_workers.png`, `speedup_vs_workers.png`, `eficiencia_vs_workers.png`: una gráfica por métrica, con una línea por escenario.
+- `informe_benchmarks.md`: Tabla 6 (procesador, núcleos, RAM y sistema operativo del equipo de medición), las tablas de resultados y el análisis formal con la Ley de Amdahl (fracción paralelizable `p` despejada del speedup medido con 8 workers, y el speedup asintótico cuando `n → ∞`).
+
+El benchmark se corre en el entorno local de quien mide, no en EC2 (el informe debe declarar núcleos, RAM y sistema operativo, que el script ya detecta e incluye).
 
 ## Ver el contrato en local
 
