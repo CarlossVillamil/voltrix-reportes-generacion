@@ -1,5 +1,6 @@
 #!/bin/bash
-# Primer arranque de la EC2. El .env se copia a mano
+# Primer arranque de la EC2: deja la API corriendo sin pasos manuales.
+# Progreso: sudo tail -f /var/log/cloud-init-output.log
 set -euxo pipefail
 
 # Swap de 1 GiB (la instancia solo tiene 1 GiB de RAM)
@@ -15,11 +16,39 @@ sysctl --system
 
 # Instalar Docker y compose
 apt-get update
-apt-get install -y docker.io docker-compose-v2 git
+apt-get install -y docker.io docker-compose-v2 git openssl
 systemctl enable --now docker
 usermod -aG docker ubuntu
 
 # Clonar el repo
-if [ ! -d /home/ubuntu/voltrix-reportes-generacion ]; then
-  sudo -u ubuntu git clone ${repo_url} /home/ubuntu/voltrix-reportes-generacion
+DIR=/home/ubuntu/voltrix-reportes-generacion
+if [ ! -d "$DIR" ]; then
+  sudo -u ubuntu git clone ${repo_url} "$DIR"
 fi
+
+# Crear el .env con una clave aleatoria (solo la primera vez).
+# set +x para que la clave no quede escrita en el log de cloud-init.
+if [ ! -f "$DIR/.env" ]; then
+  set +x
+  CLAVE=$(openssl rand -hex 16)
+  printf 'DB_USER=reportes\nDB_PASSWORD=%s\nINVENTARIO_URL=%s\nTELEMETRIA_URL=%s\n' \
+    "$CLAVE" "${inventario_url}" "${telemetria_url}" > "$DIR/.env"
+  unset CLAVE
+  set -x
+  chown ubuntu:ubuntu "$DIR/.env"
+  chmod 600 "$DIR/.env"
+fi
+
+# Construir y levantar la API y PostgreSQL
+cd "$DIR"
+docker compose up -d --build
+
+# Esperar a que /health responda 200 (hasta 3 minutos)
+for i in $(seq 1 36); do
+  if curl -sf http://localhost:8080/health; then
+    echo "API lista"
+    break
+  fi
+  sleep 5
+done
+docker compose ps
