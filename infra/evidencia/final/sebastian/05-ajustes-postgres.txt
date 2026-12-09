@@ -1,0 +1,9 @@
+         name         | setting | unit 
+----------------------+---------+------
+ effective_cache_size | 16384   | 8kB
+ maintenance_work_mem | 16384   | kB
+ max_connections      | 20      | 
+ shared_buffers       | 6144    | 8kB
+ work_mem             | 2048    | kB
+(5 rows)
+

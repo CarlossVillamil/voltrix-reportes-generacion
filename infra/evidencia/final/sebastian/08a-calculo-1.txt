@@ -1,0 +1,2 @@
+{"generados":1,"metricas":{"modo":"paralelo","workers":2,"elementos":4,"duracionMs":317}}
+HTTP 200 en 2.118818s

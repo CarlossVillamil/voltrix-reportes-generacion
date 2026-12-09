@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+date: Wed, 09 Dec 2026 23:10:22 GMT
+server: uvicorn
+content-length: 83
+content-type: application/json
+x-request-id: bb7ba9a7-4cd8-4602-8d2a-d1fd7ab1134b
+
+{"estado":"disponible","baseDatos":"ok","version":"1.0.0","tiempoActivoSeg":670183}
