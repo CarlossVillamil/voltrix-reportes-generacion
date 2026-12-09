@@ -5,3 +5,8 @@ cidrs_ssh = [
 ]
 
 # usar_ip_elastica = true
+
+# URLs de los Equipos 1 y 2 (por defecto, las del directorio compartido).
+# Si cambian, se actualizan aqui antes del apply.
+# inventario_url = "http://inventario-voltrix.duckdns.org:7060"
+# telemetria_url = "http://18.188.183.183:8080"

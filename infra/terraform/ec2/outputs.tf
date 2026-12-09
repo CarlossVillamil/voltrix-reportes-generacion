@@ -14,3 +14,11 @@ output "url_health" {
 output "comando_ssh" {
   value = "ssh -i %USERPROFILE%\\.ssh\\voltrix-reportes-llave.pem ubuntu@${local.ip_publica}"
 }
+
+output "url_api" {
+  value = "http://${local.ip_publica}:8080"
+}
+
+output "ver_progreso" {
+  value = "sudo tail -f /var/log/cloud-init-output.log"
+}

@@ -84,6 +84,8 @@ terraform validate
 
 `terraform plan` y `apply` necesitan credenciales de la cuenta de AWS del equipo. **No ejecutar `apply` sin hablarlo con Sebastián**: crea una instancia nueva, no modifica la que está en 3.139.135.2.
 
+El `user_data` deja la API corriendo sin pasos manuales: swap, Docker, clon del repo, `.env` con contraseña aleatoria y las URL de los Equipos 1 y 2, `docker compose up -d --build` y espera a `/health`. Detalle en la sección «Despliegue en EC2» del README principal.
+
 ## Evidencia para el informe
 
 Capturas o salida de:

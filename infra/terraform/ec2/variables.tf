@@ -47,3 +47,16 @@ variable "usar_ip_elastica" {
   type        = bool
   default     = false
 }
+
+# URLs de los servicios que consumimos (las mismas del directorio compartido)
+variable "inventario_url" {
+  description = "URL base del Equipo 1 (Inventario de Activos)"
+  type        = string
+  default     = "http://inventario-voltrix.duckdns.org:7060"
+}
+
+variable "telemetria_url" {
+  description = "URL base del Equipo 2 (Telemetria de Plantas)"
+  type        = string
+  default     = "http://18.188.183.183:8080"
+}

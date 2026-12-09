@@ -103,6 +103,65 @@ index.html        página del contrato publicada en GitHub Pages
 
 La API queda publicada en el puerto **8080**. La base de datos no publica puertos: solo se puede llegar a ella desde la red interna `voltrix-reportes-net`.
 
+## Despliegue en EC2
+
+La API y PostgreSQL corren en una EC2 **t3.micro** (us-east-2, 1 GiB de RAM + 1 GiB de swap, Ubuntu 26.04) como dos contenedores del `docker-compose.yml`, en la red interna `voltrix-reportes-net`. Solo se publica el puerto **8080**; PostgreSQL no publica puertos.
+
+| | |
+| --- | --- |
+| API | `http://3.139.135.2:8080` (IP elástica) |
+| Salud | `http://3.139.135.2:8080/health` |
+| Contrato | `http://3.139.135.2:8080/openapi.yaml` |
+| Responsable | Sebastián Saldaña |
+
+### Opción A · Desde cero con Terraform (sin pasos manuales)
+
+Requisitos: Terraform ≥ 1.6, AWS CLI con credenciales de la cuenta del equipo y el key pair `voltrix-reportes-llave` creado en us-east-2.
+
+```
+cd infra\terraform\ec2
+copy terraform.tfvars.example terraform.tfvars   # poner la IP propia en cidrs_ssh
+terraform init
+terraform plan
+terraform apply
+```
+
+En el primer arranque, `user_data.sh.tftpl` deja todo listo sin intervención: crea la swap de 1 GiB, instala Docker, clona este repositorio, genera el `.env` con una contraseña aleatoria y las URL de los Equipos 1 y 2 (variables `inventario_url` y `telemetria_url`), ejecuta `docker compose up -d --build` y espera a que `/health` responda. Tarda unos 5 minutos; la salida `url_health` dice dónde comprobarlo y el progreso se ve en la instancia con `sudo tail -f /var/log/cloud-init-output.log`.
+
+`apply` crea una instancia **nueva**; no toca la que está en producción.
+
+### Opción B · En una instancia existente
+
+```bash
+git clone https://github.com/CarlossVillamil/voltrix-reportes-generacion.git
+cd voltrix-reportes-generacion
+P=$(openssl rand -hex 16)
+printf 'DB_USER=reportes\nDB_PASSWORD=%s\nINVENTARIO_URL=http://inventario-voltrix.duckdns.org:7060\nTELEMETRIA_URL=http://18.188.183.183:8080\n' "$P" > .env
+chmod 600 .env
+docker compose up -d --build
+```
+
+La instancia necesita Docker con el plugin compose, swap habilitada y un Security Group con solo el 8080 abierto a todos y el 22 para las IP del equipo.
+
+### Actualizar a una versión nueva
+
+```bash
+cd ~/voltrix-reportes-generacion
+git pull
+docker compose up -d --build
+docker compose ps
+curl -s localhost:8080/health
+```
+
+Los datos se conservan porque viven en el volumen `pgdata-reportes`.
+
+### Cuidados
+
+- **Nunca** `docker compose down -v`: el `-v` borra el volumen con la base de datos.
+- El `.env` no se sube al repositorio ni se muestra (`cat .env`) en capturas o videos.
+- Si cambia la URL de un equipo, se edita solo esa línea del `.env` y se repite `docker compose up -d`.
+- La evidencia de la prueba de carga (memoria, swap y respuestas 429) está en `infra/evidencia/final/sebastian/`.
+
 ## Clientes de los Equipos 1 y 2
 
 `app/services/clientes.py` contiene los clientes httpx de Inventario (Equipo 1) y Telemetría (Equipo 2). Cada llamada envía `X-Equipo-Consumidor: equipo-4` y `X-Request-Id`.

@@ -79,10 +79,12 @@ resource "aws_instance" "reportes" {
   key_name               = var.nombre_llave
   vpc_security_group_ids = [aws_security_group.reportes.id]
 
-  # Swap, Docker y repo en el primer arranque
+  # Swap, Docker, repo, .env y docker compose en el primer arranque
   user_data = templatefile("${path.module}/user_data.sh.tftpl", {
-    swap_mb  = var.swap_mb
-    repo_url = var.repo_url
+    swap_mb        = var.swap_mb
+    repo_url       = var.repo_url
+    inventario_url = var.inventario_url
+    telemetria_url = var.telemetria_url
   })
 
   root_block_device {
