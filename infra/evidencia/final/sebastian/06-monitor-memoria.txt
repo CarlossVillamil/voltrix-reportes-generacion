@@ -1,0 +1,450 @@
+== 23:15:17
+Mem:             908         395          82           5         564         513
+Swap:           1023         175         848
+voltrix-reportes-generacion-api-reportes-1 29.26MiB / 448MiB 6.53% CPU 0.15%
+voltrix-reportes-generacion-db-reportes-1 23.04MiB / 256MiB 9.00% CPU 0.00%
+== 23:15:21
+Mem:             908         399          74           5         568         508
+Swap:           1023         175         848
+voltrix-reportes-generacion-api-reportes-1 29.12MiB / 448MiB 6.50% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 23.04MiB / 256MiB 9.00% CPU 0.00%
+== 23:15:25
+Mem:             908         413          58           5         570         495
+Swap:           1023         175         848
+voltrix-reportes-generacion-api-reportes-1 37.92MiB / 448MiB 8.46% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 24.56MiB / 256MiB 9.59% CPU 0.05%
+== 23:15:29
+Mem:             908         416          54           5         570         492
+Swap:           1023         175         848
+voltrix-reportes-generacion-api-reportes-1 37.92MiB / 448MiB 8.46% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 24.56MiB / 256MiB 9.59% CPU 0.00%
+== 23:15:33
+Mem:             908         414          56           5         570         493
+Swap:           1023         175         848
+voltrix-reportes-generacion-api-reportes-1 37.92MiB / 448MiB 8.46% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 24.84MiB / 256MiB 9.70% CPU 0.03%
+== 23:15:37
+Mem:             908         412          58           5         570         496
+Swap:           1023         175         848
+voltrix-reportes-generacion-api-reportes-1 37.7MiB / 448MiB 8.42% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 24.84MiB / 256MiB 9.70% CPU 0.00%
+== 23:15:41
+Mem:             908         416          54           5         570         492
+Swap:           1023         175         848
+voltrix-reportes-generacion-api-reportes-1 37.78MiB / 448MiB 8.43% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 24.76MiB / 256MiB 9.67% CPU 0.59%
+== 23:15:46
+Mem:             908         417          53           5         571         490
+Swap:           1023         175         848
+voltrix-reportes-generacion-api-reportes-1 37.62MiB / 448MiB 8.40% CPU 0.15%
+voltrix-reportes-generacion-db-reportes-1 24.5MiB / 256MiB 9.57% CPU 0.00%
+== 23:15:50
+Mem:             908         413          57           5         571         494
+Swap:           1023         175         848
+voltrix-reportes-generacion-api-reportes-1 37.62MiB / 448MiB 8.40% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 24.5MiB / 256MiB 9.57% CPU 0.00%
+== 23:15:54
+Mem:             908         413          57           5         571         494
+Swap:           1023         175         848
+voltrix-reportes-generacion-api-reportes-1 39MiB / 448MiB 8.71% CPU 0.61%
+voltrix-reportes-generacion-db-reportes-1 24.57MiB / 256MiB 9.60% CPU 4.15%
+== 23:15:58
+Mem:             908         419          51           5         571         489
+Swap:           1023         175         848
+voltrix-reportes-generacion-api-reportes-1 37.55MiB / 448MiB 8.38% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 24.54MiB / 256MiB 9.59% CPU 0.00%
+== 23:16:02
+Mem:             908         422          48           5         571         485
+Swap:           1023         175         848
+voltrix-reportes-generacion-api-reportes-1 37.55MiB / 448MiB 8.38% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 24.54MiB / 256MiB 9.59% CPU 0.00%
+== 23:16:06
+Mem:             908         415          55           5         571         492
+Swap:           1023         175         848
+voltrix-reportes-generacion-api-reportes-1 37.55MiB / 448MiB 8.38% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 24.64MiB / 256MiB 9.62% CPU 0.00%
+== 23:16:10
+Mem:             908         415          55           5         571         493
+Swap:           1023         175         848
+voltrix-reportes-generacion-api-reportes-1 37.55MiB / 448MiB 8.38% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 24.64MiB / 256MiB 9.62% CPU 0.00%
+== 23:16:13
+Mem:             908         417          53           5         571         490
+Swap:           1023         175         848
+voltrix-reportes-generacion-api-reportes-1 37.55MiB / 448MiB 8.38% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 24.65MiB / 256MiB 9.63% CPU 0.00%
+== 23:16:17
+Mem:             908         416          53           5         571         491
+Swap:           1023         175         848
+voltrix-reportes-generacion-api-reportes-1 37.55MiB / 448MiB 8.38% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 24.55MiB / 256MiB 9.59% CPU 0.01%
+== 23:16:21
+Mem:             908         414          56           5         571         494
+Swap:           1023         175         848
+voltrix-reportes-generacion-api-reportes-1 37.55MiB / 448MiB 8.38% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 24.55MiB / 256MiB 9.59% CPU 0.00%
+== 23:16:25
+Mem:             908         418          52           5         571         490
+Swap:           1023         175         848
+voltrix-reportes-generacion-api-reportes-1 37.91MiB / 448MiB 8.46% CPU 34.94%
+voltrix-reportes-generacion-db-reportes-1 24.66MiB / 256MiB 9.63% CPU 0.00%
+== 23:16:29
+Mem:             908         413          57           5         571         495
+Swap:           1023         175         848
+voltrix-reportes-generacion-api-reportes-1 37.91MiB / 448MiB 8.46% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 24.66MiB / 256MiB 9.63% CPU 0.00%
+== 23:16:32
+Mem:             908         415          54           5         571         492
+Swap:           1023         175         848
+voltrix-reportes-generacion-api-reportes-1 37.91MiB / 448MiB 8.46% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 24.66MiB / 256MiB 9.63% CPU 0.00%
+== 23:16:36
+Mem:             908         416          54           5         571         492
+Swap:           1023         175         848
+voltrix-reportes-generacion-api-reportes-1 37.7MiB / 448MiB 8.42% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 24.54MiB / 256MiB 9.59% CPU 0.00%
+== 23:16:41
+Mem:             908         410          60           5         571         498
+Swap:           1023         175         848
+voltrix-reportes-generacion-api-reportes-1 37.7MiB / 448MiB 8.42% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 24.46MiB / 256MiB 9.56% CPU 0.82%
+== 23:16:45
+Mem:             908         423          43           5         575         485
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.18MiB / 448MiB 11.87% CPU 0.15%
+voltrix-reportes-generacion-db-reportes-1 24.71MiB / 256MiB 9.65% CPU 0.00%
+== 23:16:49
+Mem:             908         424          42           5         575         484
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 52.96MiB / 448MiB 11.82% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 24.96MiB / 256MiB 9.75% CPU 0.06%
+== 23:16:53
+Mem:             908         423          42           5         575         484
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 52.89MiB / 448MiB 11.81% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 24.96MiB / 256MiB 9.75% CPU 0.03%
+== 23:16:57
+Mem:             908         425          41           5         575         482
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.3MiB / 448MiB 11.90% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 24.86MiB / 256MiB 9.71% CPU 0.06%
+== 23:17:01
+Mem:             908         429          91           5         521         479
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.3MiB / 448MiB 11.90% CPU 0.24%
+voltrix-reportes-generacion-db-reportes-1 24.86MiB / 256MiB 9.71% CPU 0.00%
+== 23:17:05
+Mem:             908         430          90           5         521         478
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.12MiB / 448MiB 11.86% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 24.97MiB / 256MiB 9.75% CPU 0.00%
+== 23:17:09
+Mem:             908         430          90           5         521         478
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.12MiB / 448MiB 11.86% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 24.97MiB / 256MiB 9.75% CPU 0.00%
+== 23:17:13
+Mem:             908         428          91           5         521         479
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.42MiB / 448MiB 11.92% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.23MiB / 256MiB 9.86% CPU 0.00%
+== 23:17:17
+Mem:             908         426          94           5         521         482
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.42MiB / 448MiB 11.92% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 25.23MiB / 256MiB 9.86% CPU 0.00%
+== 23:17:21
+Mem:             908         426          94           5         521         482
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.12MiB / 448MiB 11.86% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.16MiB / 256MiB 9.83% CPU 4.51%
+== 23:17:25
+Mem:             908         438          81           5         521         469
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.12MiB / 448MiB 11.86% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.02MiB / 256MiB 9.77% CPU 0.00%
+== 23:17:29
+Mem:             908         426          93           5         521         481
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.44MiB / 448MiB 11.93% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.02MiB / 256MiB 9.77% CPU 0.00%
+== 23:17:34
+Mem:             908         428          91           5         521         479
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.44MiB / 448MiB 11.93% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.23MiB / 256MiB 9.86% CPU 4.49%
+== 23:17:38
+Mem:             908         427          92           5         521         480
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.44MiB / 448MiB 11.93% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 25.18MiB / 256MiB 9.83% CPU 0.00%
+== 23:17:42
+Mem:             908         426          93           5         521         481
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.27MiB / 448MiB 11.89% CPU 34.42%
+voltrix-reportes-generacion-db-reportes-1 25.16MiB / 256MiB 9.83% CPU 0.59%
+== 23:17:46
+Mem:             908         428          91           5         521         480
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.12MiB / 448MiB 11.86% CPU 0.15%
+voltrix-reportes-generacion-db-reportes-1 24.97MiB / 256MiB 9.75% CPU 0.00%
+== 23:17:49
+Mem:             908         430          89           5         521         477
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.12MiB / 448MiB 11.86% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 24.97MiB / 256MiB 9.75% CPU 0.01%
+== 23:17:53
+Mem:             908         430          89           5         521         477
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.12MiB / 448MiB 11.86% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 25.04MiB / 256MiB 9.78% CPU 4.20%
+== 23:17:57
+Mem:             908         427          92           5         521         481
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.49MiB / 448MiB 11.94% CPU 34.52%
+voltrix-reportes-generacion-db-reportes-1 24.99MiB / 256MiB 9.76% CPU 0.00%
+== 23:18:01
+Mem:             908         434          85           6         522         474
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.49MiB / 448MiB 11.94% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.62MiB / 256MiB 10.01% CPU 0.17%
+== 23:18:05
+Mem:             908         430          89           6         522         477
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.49MiB / 448MiB 11.94% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.74MiB / 256MiB 10.05% CPU 0.02%
+== 23:18:10
+Mem:             908         435          84           6         522         473
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.49MiB / 448MiB 11.94% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 25.58MiB / 256MiB 9.99% CPU 0.02%
+== 23:18:14
+Mem:             908         431          88           6         522         476
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.39MiB / 448MiB 11.92% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.78MiB / 256MiB 10.07% CPU 4.32%
+== 23:18:18
+Mem:             908         433          88           6         522         474
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.18MiB / 448MiB 11.87% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 25.77MiB / 256MiB 10.07% CPU 0.02%
+== 23:18:22
+Mem:             908         435          84           6         522         472
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.18MiB / 448MiB 11.87% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 25.7MiB / 256MiB 10.04% CPU 0.59%
+== 23:18:26
+Mem:             908         429          90           6         522         479
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.18MiB / 448MiB 11.87% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 25.41MiB / 256MiB 9.93% CPU 0.00%
+== 23:18:30
+Mem:             908         430          89           6         522         477
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.22MiB / 448MiB 11.88% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.66MiB / 256MiB 10.02% CPU 0.00%
+== 23:18:34
+Mem:             908         427          92           6         522         481
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.22MiB / 448MiB 11.88% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.8MiB / 256MiB 10.08% CPU 4.16%
+== 23:18:38
+Mem:             908         426          93           6         522         482
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.22MiB / 448MiB 11.88% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.8MiB / 256MiB 10.08% CPU 0.00%
+== 23:18:41
+Mem:             908         428          91           6         522         480
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.22MiB / 448MiB 11.88% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.73MiB / 256MiB 10.05% CPU 0.00%
+== 23:18:45
+Mem:             908         436          83           6         522         471
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.54MiB / 448MiB 11.95% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 25.5MiB / 256MiB 9.96% CPU 0.00%
+== 23:18:49
+Mem:             908         430          89           6         522         478
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.54MiB / 448MiB 11.95% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.5MiB / 256MiB 9.96% CPU 0.00%
+== 23:18:53
+Mem:             908         430          89           6         522         478
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.54MiB / 448MiB 11.95% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 25.5MiB / 256MiB 9.96% CPU 0.00%
+== 23:18:57
+Mem:             908         426          92           6         522         481
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.54MiB / 448MiB 11.95% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.64MiB / 256MiB 10.01% CPU 0.00%
+== 23:19:02
+Mem:             908         430          89           6         522         478
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.34MiB / 448MiB 11.91% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 25.5MiB / 256MiB 9.96% CPU 0.59%
+== 23:19:06
+Mem:             908         430          89           6         522         477
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.34MiB / 448MiB 11.91% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 25.59MiB / 256MiB 10.00% CPU 0.00%
+== 23:19:10
+Mem:             908         427          92           6         522         481
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.34MiB / 448MiB 11.91% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 25.59MiB / 256MiB 10.00% CPU 0.00%
+== 23:19:14
+Mem:             908         427          92           6         522         481
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.34MiB / 448MiB 11.91% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 25.6MiB / 256MiB 10.00% CPU 4.22%
+== 23:19:17
+Mem:             908         438          81           6         522         469
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.39MiB / 448MiB 11.92% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.52MiB / 256MiB 9.97% CPU 0.00%
+== 23:19:21
+Mem:             908         431          88           6         522         477
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.24MiB / 448MiB 11.88% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.52MiB / 256MiB 9.97% CPU 0.00%
+== 23:19:24
+Mem:             908         431          88           6         522         477
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.24MiB / 448MiB 11.88% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 25.61MiB / 256MiB 10.01% CPU 4.21%
+== 23:19:28
+Mem:             908         431          88           6         522         476
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.24MiB / 448MiB 11.88% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.61MiB / 256MiB 10.01% CPU 0.00%
+== 23:19:32
+Mem:             908         431          88           6         522         477
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.62MiB / 448MiB 11.97% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.45MiB / 256MiB 9.94% CPU 0.00%
+== 23:19:36
+Mem:             908         429          90           6         522         478
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.62MiB / 448MiB 11.97% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 25.59MiB / 256MiB 10.00% CPU 0.00%
+== 23:19:40
+Mem:             908         426          93           6         522         482
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.62MiB / 448MiB 11.97% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.75MiB / 256MiB 10.06% CPU 0.60%
+== 23:19:45
+Mem:             908         427          91           6         522         480
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.47MiB / 448MiB 11.94% CPU 34.99%
+voltrix-reportes-generacion-db-reportes-1 25.74MiB / 256MiB 10.05% CPU 4.19%
+== 23:19:49
+Mem:             908         436          83           6         522         472
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.26MiB / 448MiB 11.89% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 25.73MiB / 256MiB 10.05% CPU 0.00%
+== 23:19:53
+Mem:             908         436          83           6         522         472
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.26MiB / 448MiB 11.89% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.73MiB / 256MiB 10.05% CPU 0.00%
+== 23:19:57
+Mem:             908         428          90           6         522         479
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 53.26MiB / 448MiB 11.89% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.5MiB / 256MiB 9.96% CPU 0.00%
+== 23:20:01
+Mem:             908         423          96           6         522         484
+Swap:           1023         166         857
+voltrix-reportes-generacion-api-reportes-1 64.81MiB / 448MiB 14.47% CPU 67.44%
+voltrix-reportes-generacion-db-reportes-1 25.73MiB / 256MiB 10.05% CPU 0.05%
+== 23:20:05
+Mem:             908         436          83           6         522         472
+Swap:           1023         165         858
+voltrix-reportes-generacion-api-reportes-1 53.46MiB / 448MiB 11.93% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.77MiB / 256MiB 10.07% CPU 0.00%
+== 23:20:09
+Mem:             908         431          88           6         522         477
+Swap:           1023         165         858
+voltrix-reportes-generacion-api-reportes-1 53.18MiB / 448MiB 11.87% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.41MiB / 256MiB 9.93% CPU 0.00%
+== 23:20:13
+Mem:             908         429          90           6         522         479
+Swap:           1023         165         858
+voltrix-reportes-generacion-api-reportes-1 53.18MiB / 448MiB 11.87% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 25.41MiB / 256MiB 9.93% CPU 0.00%
+== 23:20:17
+Mem:             908         431          88           6         522         477
+Swap:           1023         165         858
+voltrix-reportes-generacion-api-reportes-1 53.48MiB / 448MiB 11.94% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.64MiB / 256MiB 10.02% CPU 0.04%
+== 23:20:22
+Mem:             908         427          91           6         522         480
+Swap:           1023         165         858
+voltrix-reportes-generacion-api-reportes-1 53.48MiB / 448MiB 11.94% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 25.41MiB / 256MiB 9.93% CPU 0.01%
+== 23:20:26
+Mem:             908         427          91           6         522         480
+Swap:           1023         165         858
+voltrix-reportes-generacion-api-reportes-1 53.18MiB / 448MiB 11.87% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.64MiB / 256MiB 10.01% CPU 0.00%
+== 23:20:30
+Mem:             908         425          94           6         522         483
+Swap:           1023         165         858
+voltrix-reportes-generacion-api-reportes-1 53.18MiB / 448MiB 11.87% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.64MiB / 256MiB 10.01% CPU 0.00%
+== 23:20:34
+Mem:             908         427          91           6         522         480
+Swap:           1023         165         858
+voltrix-reportes-generacion-api-reportes-1 53.3MiB / 448MiB 11.90% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.64MiB / 256MiB 10.01% CPU 0.00%
+== 23:20:38
+Mem:             908         430          88           6         522         477
+Swap:           1023         165         858
+voltrix-reportes-generacion-api-reportes-1 53.3MiB / 448MiB 11.90% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.71MiB / 256MiB 10.04% CPU 0.00%
+== 23:20:42
+Mem:             908         431          88           6         522         477
+Swap:           1023         165         858
+voltrix-reportes-generacion-api-reportes-1 53.3MiB / 448MiB 11.90% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.93MiB / 256MiB 10.13% CPU 0.62%
+== 23:20:46
+Mem:             908         427          91           6         522         480
+Swap:           1023         165         858
+voltrix-reportes-generacion-api-reportes-1 53.3MiB / 448MiB 11.90% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 25.55MiB / 256MiB 9.98% CPU 0.00%
+== 23:20:50
+Mem:             908         432          86           6         522         475
+Swap:           1023         165         858
+voltrix-reportes-generacion-api-reportes-1 53.21MiB / 448MiB 11.88% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 25.55MiB / 256MiB 9.98% CPU 0.00%
+== 23:20:54
+Mem:             908         433          86           6         522         475
+Swap:           1023         165         858
+voltrix-reportes-generacion-api-reportes-1 53.21MiB / 448MiB 11.88% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.66MiB / 256MiB 10.02% CPU 4.16%
+== 23:20:58
+Mem:             908         433          86           6         522         475
+Swap:           1023         165         858
+voltrix-reportes-generacion-api-reportes-1 53.21MiB / 448MiB 11.88% CPU 0.28%
+voltrix-reportes-generacion-db-reportes-1 25.62MiB / 256MiB 10.01% CPU 0.00%
+== 23:21:02
+Mem:             908         429          90           6         522         479
+Swap:           1023         165         858
+voltrix-reportes-generacion-api-reportes-1 53.51MiB / 448MiB 11.94% CPU 35.48%
+voltrix-reportes-generacion-db-reportes-1 25.62MiB / 256MiB 10.01% CPU 0.00%
+== 23:21:06
+Mem:             908         435          83           6         522         472
+Swap:           1023         165         858
+voltrix-reportes-generacion-api-reportes-1 53.51MiB / 448MiB 11.94% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.73MiB / 256MiB 10.05% CPU 0.00%
+== 23:21:10
+Mem:             908         435          83           6         522         472
+Swap:           1023         165         858
+voltrix-reportes-generacion-api-reportes-1 53.51MiB / 448MiB 11.94% CPU 0.17%
+voltrix-reportes-generacion-db-reportes-1 25.73MiB / 256MiB 10.05% CPU 0.00%
+== 23:21:13
+Mem:             908         435          83           6         522         472
+Swap:           1023         165         858
+voltrix-reportes-generacion-api-reportes-1 53.51MiB / 448MiB 11.94% CPU 0.16%
+voltrix-reportes-generacion-db-reportes-1 25.6MiB / 256MiB 10.00% CPU 4.27%

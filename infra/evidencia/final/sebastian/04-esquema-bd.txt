@@ -1,0 +1,73 @@
+                                          Table "public.ejecucion_calculo"
+      Column       |           Type           | Collation | Nullable |                    Default                    
+-------------------+--------------------------+-----------+----------+-----------------------------------------------
+ id                | bigint                   |           | not null | nextval('ejecucion_calculo_id_seq'::regclass)
+ request_id        | character varying(64)    |           | not null | 
+ equipo_consumidor | character varying(16)    |           |          | 
+ modo              | character varying(10)    |           | not null | 
+ workers           | integer                  |           | not null | 
+ granularidad      | character varying(4)     |           | not null | 
+ nivel             | character varying(6)     |           | not null | 
+ planta_ids        | text                     |           |          | 
+ desde             | timestamp with time zone |           | not null | 
+ hasta             | timestamp with time zone |           | not null | 
+ estado            | character varying(12)    |           | not null | 'en_curso'::character varying
+ elementos         | integer                  |           |          | 
+ generados         | integer                  |           |          | 
+ duracion_ms       | integer                  |           |          | 
+ mensaje_error     | text                     |           |          | 
+ iniciado_en       | timestamp with time zone |           | not null | now()
+ finalizado_en     | timestamp with time zone |           |          | 
+Indexes:
+    "ejecucion_calculo_pkey" PRIMARY KEY, btree (id)
+    "ix_ejecucion_iniciado_en" btree (iniciado_en DESC)
+Check constraints:
+    "ejecucion_calculo_check" CHECK (hasta > desde)
+    "ejecucion_calculo_duracion_ms_check" CHECK (duracion_ms >= 0)
+    "ejecucion_calculo_elementos_check" CHECK (elementos >= 0)
+    "ejecucion_calculo_estado_check" CHECK (estado::text = ANY (ARRAY['en_curso'::character varying, 'completado'::character varying, 'error'::character varying]::text[]))
+    "ejecucion_calculo_generados_check" CHECK (generados >= 0)
+    "ejecucion_calculo_granularidad_check" CHECK (granularidad::text = ANY (ARRAY['hora'::character varying, 'dia'::character varying, 'mes'::character varying]::text[]))
+    "ejecucion_calculo_modo_check" CHECK (modo::text = ANY (ARRAY['secuencial'::character varying, 'paralelo'::character varying]::text[]))
+    "ejecucion_calculo_nivel_check" CHECK (nivel::text = ANY (ARRAY['planta'::character varying, 'activo'::character varying]::text[]))
+    "ejecucion_calculo_workers_check" CHECK (workers >= 1)
+Referenced by:
+    TABLE "agregado_generacion" CONSTRAINT "agregado_generacion_ejecucion_id_fkey" FOREIGN KEY (ejecucion_id) REFERENCES ejecucion_calculo(id) ON DELETE SET NULL
+
+                                            Table "public.agregado_generacion"
+        Column        |           Type           | Collation | Nullable |                     Default                     
+----------------------+--------------------------+-----------+----------+-------------------------------------------------
+ id                   | bigint                   |           | not null | nextval('agregado_generacion_id_seq'::regclass)
+ planta_id            | character varying(64)    |           | not null | 
+ activo_id            | character varying(64)    |           |          | 
+ tipo_activo          | character varying(32)    |           |          | 
+ granularidad         | character varying(4)     |           | not null | 
+ periodo_inicio       | timestamp with time zone |           | not null | 
+ periodo_fin          | timestamp with time zone |           | not null | 
+ energia_kwh          | double precision         |           | not null | 
+ potencia_promedio_kw | double precision         |           |          | 
+ potencia_maxima_kw   | double precision         |           |          | 
+ numero_lecturas      | integer                  |           | not null | 
+ capacidad_nominal_kw | double precision         |           |          | 
+ factor_planta        | double precision         |           |          | 
+ generado_en          | timestamp with time zone |           | not null | now()
+ ejecucion_id         | bigint                   |           |          | 
+Indexes:
+    "agregado_generacion_pkey" PRIMARY KEY, btree (id)
+    "ix_agregado_activo" btree (activo_id, granularidad, periodo_inicio) WHERE activo_id IS NOT NULL
+    "ix_agregado_planta" btree (planta_id, granularidad, periodo_inicio)
+    "uq_agregado_periodo" UNIQUE CONSTRAINT, btree (planta_id, activo_id, granularidad, periodo_inicio) NULLS NOT DISTINCT
+Check constraints:
+    "agregado_generacion_check" CHECK (periodo_fin > periodo_inicio)
+    "agregado_generacion_energia_kwh_check" CHECK (energia_kwh >= 0::double precision)
+    "agregado_generacion_granularidad_check" CHECK (granularidad::text = ANY (ARRAY['hora'::character varying, 'dia'::character varying, 'mes'::character varying]::text[]))
+    "agregado_generacion_numero_lecturas_check" CHECK (numero_lecturas >= 0)
+Foreign-key constraints:
+    "agregado_generacion_ejecucion_id_fkey" FOREIGN KEY (ejecucion_id) REFERENCES ejecucion_calculo(id) ON DELETE SET NULL
+
+        tabla        | count 
+---------------------+-------
+ ejecucion_calculo   |    11
+ agregado_generacion |    83
+(2 rows)
+
