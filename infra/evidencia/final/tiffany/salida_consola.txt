@@ -1,0 +1,77 @@
+Comando ejecutado (desde la raiz del repo, con .venv activado):
+
+    python -m benchmark.ejecutar_benchmark
+
+Fecha de la corrida: 2026-12-08 16:47:18 a 16:51:08 (carpeta de resultados: 20261208_164718)
+Equipo: AMD64 Family 23 Model 160 Stepping 0, AuthenticAMD, 8 nucleos logicos, 7.2 GiB RAM,
+Windows 11, Python 3.13.1
+
+Salida completa (stdout):
+
+Equipo de medición (Tabla 6):
+  Procesador: AMD64 Family 23 Model 160 Stepping 0, AuthenticAMD
+  Núcleos lógicos: 8
+  RAM: 7.2 GiB
+  Sistema operativo: Windows 11
+  Python: 3.13.1
+
+=== E1_7dias ===
+Generando datos sintéticos (7 días, 80 plantas, 10 activos/planta)...
+  800 series, 538400 lecturas totales
+
+Corriendo modo=secuencial (calentamiento + 5 corridas medidas)...
+  duracionesMs=[370, 379, 385, 420, 509]  medianaMs=385  elementos=537600
+
+Corriendo modo=paralelo workers=1 (calentamiento + 5 corridas medidas)...
+  duracionesMs=[1443, 1263, 1296, 1393, 1299]  medianaMs=1299  speedup=0.296  eficiencia=0.296
+
+Corriendo modo=paralelo workers=2 (calentamiento + 5 corridas medidas)...
+  duracionesMs=[1035, 1157, 1078, 1253, 1379]  medianaMs=1157  speedup=0.333  eficiencia=0.166
+
+Corriendo modo=paralelo workers=4 (calentamiento + 5 corridas medidas)...
+  duracionesMs=[1188, 1059, 1158, 1123, 1115]  medianaMs=1123  speedup=0.343  eficiencia=0.086
+
+Corriendo modo=paralelo workers=8 (calentamiento + 5 corridas medidas)...
+  duracionesMs=[1434, 1431, 1462, 1474, 1439]  medianaMs=1439  speedup=0.268  eficiencia=0.033
+
+=== E2_30dias ===
+Generando datos sintéticos (30 días, 80 plantas, 10 activos/planta)...
+  800 series, 2304800 lecturas totales
+
+Corriendo modo=secuencial (calentamiento + 5 corridas medidas)...
+  duracionesMs=[1496, 1600, 1659, 1489, 1549]  medianaMs=1549  elementos=2304000
+
+Corriendo modo=paralelo workers=1 (calentamiento + 5 corridas medidas)...
+  duracionesMs=[2792, 2755, 2772, 2779, 2761]  medianaMs=2772  speedup=0.559  eficiencia=0.559
+
+Corriendo modo=paralelo workers=2 (calentamiento + 5 corridas medidas)...
+  duracionesMs=[2224, 2204, 2367, 1951, 1851]  medianaMs=2204  speedup=0.703  eficiencia=0.351
+
+Corriendo modo=paralelo workers=4 (calentamiento + 5 corridas medidas)...
+  duracionesMs=[1805, 1898, 1928, 1881, 1920]  medianaMs=1898  speedup=0.816  eficiencia=0.204
+
+Corriendo modo=paralelo workers=8 (calentamiento + 5 corridas medidas)...
+  duracionesMs=[1821, 1973, 2070, 2458, 2081]  medianaMs=2070  speedup=0.748  eficiencia=0.094
+
+=== E3_90dias ===
+Generando datos sintéticos (90 días, 80 plantas, 10 activos/planta)...
+  800 series, 6912800 lecturas totales
+
+Corriendo modo=secuencial (calentamiento + 5 corridas medidas)...
+  duracionesMs=[4611, 4743, 4613, 4624, 4646]  medianaMs=4624  elementos=6912000
+
+Corriendo modo=paralelo workers=1 (calentamiento + 5 corridas medidas)...
+  duracionesMs=[6792, 6612, 6889, 6681, 6490]  medianaMs=6681  speedup=0.692  eficiencia=0.692
+
+Corriendo modo=paralelo workers=2 (calentamiento + 5 corridas medidas)...
+  duracionesMs=[4092, 4108, 4079, 4217, 4613]  medianaMs=4108  speedup=1.126  eficiencia=0.563
+
+Corriendo modo=paralelo workers=4 (calentamiento + 5 corridas medidas)...
+  duracionesMs=[3111, 3312, 3434, 3234, 3218]  medianaMs=3234  speedup=1.430  eficiencia=0.357
+
+Corriendo modo=paralelo workers=8 (calentamiento + 5 corridas medidas)...
+  duracionesMs=[3024, 3014, 2932, 3114, 3083]  medianaMs=3024  speedup=1.529  eficiencia=0.191
+
+CSV guardado en: benchmark/resultados/20261208_164718/benchmark_entrega_final.csv
+Gráficas guardadas en: benchmark/resultados/20261208_164718
+Informe guardado en: benchmark/resultados/20261208_164718/informe_benchmarks.md
