@@ -1,0 +1,20 @@
+Fecha: 2026-12-10T14:35:46Z
+> curl -i http://3.139.135.2:8080/health
+HTTP/1.1 200 OK
+date: Thu, 10 Dec 2026 14:35:46 GMT
+server: uvicorn
+content-length: 82
+content-type: application/json
+x-request-id: 20380493-80b6-4b01-9118-4f870b14fdca
+
+{"estado":"disponible","baseDatos":"ok","version":"1.0.0","tiempoActivoSeg":53188}
+
+> POST /reportes/generar con un rango de 44 días (debe responder 400 RANGO_EXCEDIDO)
+HTTP/1.1 400 Bad Request
+date: Thu, 10 Dec 2026 14:35:47 GMT
+server: uvicorn
+content-length: 210
+content-type: application/json
+x-request-id: 24e4d562-9ce0-4758-859e-fca402de6659
+
+{"codigo":"RANGO_EXCEDIDO","mensaje":"El rango desde-hasta supera 31 días.","requestId":"24e4d562-9ce0-4758-859e-fca402de6659","detalles":[{"campo":"hasta","problema":"el rango admite como máximo 31 días"}]}

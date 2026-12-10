@@ -1,0 +1,28 @@
+Fecha: 2026-12-10 09:40 (hora de Colombia) · commit 082463d
+> python -m pytest tests/test_clientes.py -v
+tests/test_clientes.py::test_inventario_lee_activo_y_envia_cabeceras PASSED
+tests/test_clientes.py::test_inventario_sin_url_da_error_claro PASSED
+tests/test_clientes.py::test_inventario_respuestas_malas_son_dependencia_fallida[respuesta0] PASSED
+tests/test_clientes.py::test_inventario_respuestas_malas_son_dependencia_fallida[respuesta1] PASSED
+tests/test_clientes.py::test_inventario_respuestas_malas_son_dependencia_fallida[respuesta2] PASSED
+tests/test_clientes.py::test_inventario_respuestas_malas_son_dependencia_fallida[respuesta3] PASSED
+tests/test_clientes.py::test_inventario_timeout_es_dependencia_fallida PASSED
+tests/test_clientes.py::test_telemetria_agrupa_por_activo_y_ordena_por_tiempo PASSED
+tests/test_clientes.py::test_telemetria_sigue_la_paginacion_con_x_next_offset PASSED
+tests/test_clientes.py::test_telemetria_pide_el_limite_maximo_de_200_y_se_detiene_sin_x_next_offset PASSED
+tests/test_clientes.py::test_telemetria_convierte_unidades_a_kw_y_omite_otras_metricas PASSED
+tests/test_clientes.py::test_telemetria_respuestas_malas_son_dependencia_fallida[respuesta0] PASSED
+tests/test_clientes.py::test_telemetria_respuestas_malas_son_dependencia_fallida[respuesta1] PASSED
+tests/test_clientes.py::test_telemetria_respuestas_malas_son_dependencia_fallida[respuesta2] PASSED
+tests/test_clientes.py::test_telemetria_respuestas_malas_son_dependencia_fallida[respuesta3] PASSED
+tests/test_clientes.py::test_telemetria_respuestas_malas_son_dependencia_fallida[respuesta4] PASSED
+tests/test_clientes.py::test_fuente_real_combina_telemetria_e_inventario PASSED
+tests/test_clientes.py::test_fuente_real_sin_urls_falla_con_mensaje_claro PASSED
+tests/test_clientes.py::test_modo_simulado_no_usa_red_ni_urls PASSED
+tests/test_clientes.py::test_modo_simulado_es_reproducible_y_solar_no_genera_de_noche PASSED
+tests/test_clientes.py::test_modo_simulado_rango_vacio_no_devuelve_series PASSED
+tests/test_clientes.py::test_configuracion_lee_el_entorno PASSED
+tests/test_clientes.py::test_inventario_lista_plantas_paginadas_sin_repetidos PASSED
+tests/test_clientes.py::test_inventario_planta_sin_id_es_dependencia_fallida PASSED
+tests/test_clientes.py::test_modo_simulado_lista_plantas PASSED
+============================= 25 passed in 1.01s ==============================
