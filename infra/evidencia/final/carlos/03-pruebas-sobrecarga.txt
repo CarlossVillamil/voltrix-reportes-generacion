@@ -1,0 +1,22 @@
+Fecha: 2026-12-10 09:37 (hora de Colombia) · commit 082463d
+> python -m pytest tests/test_admision.py -v
+tests/test_admision.py::test_limite_admite_30_y_rechaza_la_31 PASSED
+tests/test_admision.py::test_limite_ventana_deslizante_libera_cupos PASSED
+tests/test_admision.py::test_limite_es_por_consumidor PASSED
+tests/test_admision.py::test_api_429_al_superar_30_peticiones_por_minuto PASSED
+tests/test_admision.py::test_api_get_y_post_comparten_el_cupo PASSED
+tests/test_admision.py::test_api_health_y_contrato_no_se_limitan PASSED
+tests/test_admision.py::test_clave_sin_equipo_valido_usa_la_ip PASSED
+tests/test_admision.py::test_api_rechaza_un_segundo_calculo_simultaneo PASSED
+tests/test_admision.py::test_el_turno_se_libera_aunque_el_calculo_falle PASSED
+tests/test_admision.py::test_get_no_usa_el_turno_de_calculo PASSED
+tests/test_admision.py::test_retry_after_estimado_con_la_duracion_anterior PASSED
+tests/test_admision.py::test_api_rechaza_calculo_con_memoria_alta PASSED
+tests/test_admision.py::test_api_acepta_con_memoria_en_el_umbral PASSED
+tests/test_admision.py::test_api_sin_medicion_de_memoria_no_rechaza PASSED
+tests/test_admision.py::test_memoria_cgroup_v2_descuenta_cache_inactiva PASSED
+tests/test_admision.py::test_memoria_cgroup_v2_sin_limite_usa_el_sistema PASSED
+tests/test_admision.py::test_memoria_cgroup_v1 PASSED
+tests/test_admision.py::test_memoria_cgroup_v1_limite_mayor_que_la_ram_usa_el_sistema PASSED
+tests/test_admision.py::test_memoria_sin_datos_devuelve_none PASSED
+======================== 19 passed, 1 warning in 2.60s ========================
