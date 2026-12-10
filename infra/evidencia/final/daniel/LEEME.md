@@ -1,7 +1,7 @@
 # Evidencia final · Daniel Carabalí · Kubernetes en Floci EKS e IaC
 
 Despliegue del servicio en Kubernetes sobre Floci EKS (AWS emulado en local), prueba de persistencia de PostgreSQL y creación de la infraestructura desde cero con Terraform.
-Todo se tomó el **9 de diciembre de 2026, entre las 22:13 y las 22:16** (hora de Colombia), en el PC de Daniel, con `infra/evidencia-final.cmd` (commit `940a06c` de `main`).
+Todo se tomó el **9 de diciembre de 2026**: las capturas entre las 21:59 y las 22:12, y los `.txt` entre las 22:13 y las 22:16 (hora de Colombia), en el PC de Daniel, con `infra/evidencia-final.cmd` (commit `940a06c` de `main`).
 
 ## Resultado en una línea
 
@@ -19,7 +19,11 @@ La API corre con **2 réplicas `1/1 Running`** detrás de un Service; al **borra
 | `06-cluster-iac-creado.txt` | Floci lista los dos clústeres (`voltrix-reportes` y `voltrix-reportes-iac`); el nuevo está `ACTIVE` y su grupo de nodos `general` (t3.medium, 1 nodo) también. Su nodo k3s corre en el puerto 6501. |
 | `07-terraform-destroy.txt` | **Destroy complete! Resources: 7 destroyed**. Se borra el volumen del nodo y solo queda el clúster del servicio. |
 | `diagrama-despliegue.md` | Diagrama del despliegue en Floci EKS y en la EC2 (GitHub lo dibuja). |
-| `captura-*.png` | Capturas de la terminal: réplicas, persistencia (antes, borrado y después), apply, clústeres y destroy. |
+| `captura-replicas.png` | Los tres pods `1/1 Running` y el Service `api-reportes` con sus 2 endpoints. |
+| `captura-persistencia-antes.png` | Primera prueba, hecha a mano antes del script: pod `db-reportes-...shrnp` con 2 ejecuciones y 64 agregados (la fila marcada todavía no existía, por eso sale `0 rows`). |
+| `captura-persistencia-borrado.png` | Se borra `...shrnp` y Kubernetes deja listo el pod nuevo `...n8rmh`. |
+| `captura-persistencia-despues.png` | Pod nuevo `...n8rmh` (80 s de edad, 0 reinicios) con los mismos 2 y 64 registros. |
+| `captura-cluster-iac.png` | Tras el `apply`, Floci lista `voltrix-reportes` y `voltrix-reportes-iac`, cada uno con su contenedor k3s. |
 
 **Por qué el volumen es estático.** Floci arranca k3s sin StorageClass, así que el PersistentVolume se define a mano (`hostPath` en el nodo, en `k8s/postgres.yaml`). Por eso los datos viven fuera del pod y sobreviven a su reinicio. En EKS real sería un volumen EBS.
 
