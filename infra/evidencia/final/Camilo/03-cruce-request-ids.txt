@@ -1,0 +1,21 @@
+Cruce de request IDs: llamadas de Equipo 7 a nuestra API vs. nuestro log de acceso (EC2 3.139.135.2:8080, 2026-12-08)
+
+Hora (UTC) Eq7            Liquidación Eq7                        Query                              Estado  requestIdProveedor (nuestro)           En nuestro log
+2026-12-08T21:02:33.500Z  9574dd90-a77c-448d-954d-9e072b7fb035   todas las plantas gran=mes         200     98c225b9-9eb3-4b6f-a0aa-8062fa281512   SI
+2026-12-08T21:02:33.738Z  9574dd90-a77c-448d-954d-9e072b7fb035   todas las plantas gran=dia         200     b8af8cf1-3a65-45bb-ad27-a39ba5e22995   SI
+2026-12-08T21:02:33.849Z  9574dd90-a77c-448d-954d-9e072b7fb035   plantaId=PL-001 gran=mes           200     659b3266-add0-4185-8cf1-de75dab1ecf8   SI
+2026-12-08T21:02:33.963Z  9574dd90-a77c-448d-954d-9e072b7fb035   plantaId=PL-001 gran=dia           200     1e66f91d-b433-4419-bc89-b31d5e218cfb   SI
+2026-12-08T21:02:34.348Z  9574dd90-a77c-448d-954d-9e072b7fb035   plantaId=PL-002 gran=mes           200     62526a23-bbf5-46c7-b72f-91d911449cb7   SI
+2026-12-08T21:02:34.459Z  9574dd90-a77c-448d-954d-9e072b7fb035   plantaId=PL-002 gran=dia           200     4199bea6-cf3d-41ed-8657-6781e5db7156   SI
+2026-12-08T21:02:34.671Z  9574dd90-a77c-448d-954d-9e072b7fb035   plantaId=PL-003 gran=mes           200     1980c12e-29e0-4acd-bd65-955ff7a635e8   SI
+2026-12-08T21:02:34.782Z  9574dd90-a77c-448d-954d-9e072b7fb035   plantaId=PL-003 gran=dia           200     eeaac961-14c0-4d1f-b4dd-2452abf05e72   SI
+2026-12-08T21:02:35.144Z  44899b18-4399-446c-9b74-4893b257d35c   todas las plantas gran=mes         200     5f07939e-0cb8-44d6-8a79-893734629bfe   SI
+2026-12-08T21:02:35.356Z  44899b18-4399-446c-9b74-4893b257d35c   todas las plantas gran=dia         200     459a17e3-4790-44fd-9fa5-17c93e68244b   SI
+2026-12-08T21:02:35.476Z  44899b18-4399-446c-9b74-4893b257d35c   plantaId=PL-001 gran=mes           200     c86beb0c-041f-42e3-905d-13cd27e28a27   SI
+2026-12-08T21:02:35.632Z  44899b18-4399-446c-9b74-4893b257d35c   plantaId=PL-003 gran=mes           200     e0910dac-cdad-4e01-82f6-b7d65f1a673b   SI
+2026-12-08T21:02:35.649Z  44899b18-4399-446c-9b74-4893b257d35c   plantaId=PL-001 gran=dia           200     e9b0d27c-8760-424a-bc25-e0ce6b9b3f09   SI
+2026-12-08T21:02:35.649Z  44899b18-4399-446c-9b74-4893b257d35c   plantaId=PL-002 gran=mes           200     dbc8f0ec-c0cb-4f2c-b8f9-ae85698d865e   SI
+2026-12-08T21:02:35.746Z  44899b18-4399-446c-9b74-4893b257d35c   plantaId=PL-003 gran=dia           200     cb4c3ad7-5b90-4262-999a-de7cec1e7475   SI
+2026-12-08T21:02:35.759Z  44899b18-4399-446c-9b74-4893b257d35c   plantaId=PL-002 gran=dia           200     857e076a-b950-43e4-a9d7-311b59d8c798   SI
+
+16 de 16 llamadas del Equipo 7 aparecen en nuestro log con equipo=equipo-7 y HTTP 200.
