@@ -23,7 +23,9 @@ La API corre con **2 réplicas `1/1 Running`** detrás de un Service; al **borra
 | `captura-persistencia-antes.png` | Primera prueba, hecha a mano antes del script: pod `db-reportes-...shrnp` con 2 ejecuciones y 64 agregados (la fila marcada todavía no existía, por eso sale `0 rows`). |
 | `captura-persistencia-borrado.png` | Se borra `...shrnp` y Kubernetes deja listo el pod nuevo `...n8rmh`. |
 | `captura-persistencia-despues.png` | Pod nuevo `...n8rmh` (80 s de edad, 0 reinicios) con los mismos 2 y 64 registros. |
+| `captura-terraform-apply.png` | Resultado del `apply` hecho a mano: se crean los roles, la VPC, las subredes, el clúster y el grupo de nodos. **Apply complete! Resources: 7 added**, con `estado_cluster = "ACTIVE"`. |
 | `captura-cluster-iac.png` | Tras el `apply`, Floci lista `voltrix-reportes` y `voltrix-reportes-iac`, cada uno con su contenedor k3s. |
+| `captura-terraform-destroy.png` | Resultado del `destroy`: se borran los 7 recursos en orden inverso. **Destroy complete! Resources: 7 destroyed**. |
 
 **Por qué el volumen es estático.** Floci arranca k3s sin StorageClass, así que el PersistentVolume se define a mano (`hostPath` en el nodo, en `k8s/postgres.yaml`). Por eso los datos viven fuera del pod y sobreviven a su reinicio. En EKS real sería un volumen EBS.
 
