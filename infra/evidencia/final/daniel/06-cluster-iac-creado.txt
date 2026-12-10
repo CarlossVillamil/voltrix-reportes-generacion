@@ -1,0 +1,33 @@
+Fecha: mié 09/12/2026 22:15:14,50
+
+> aws eks list-clusters --profile floci
+{
+    "clusters": [
+        "voltrix-reportes",
+        "voltrix-reportes-iac"
+    ]
+}
+
+> aws eks describe-cluster --name voltrix-reportes-iac --profile floci
+----------------------------------------------------------------------------------
+|                                 DescribeCluster                                |
++----------+---------------------------------------------------------------------+
+|  Endpoint|  https://localhost:6501                                             |
+|  Estado  |  ACTIVE                                                             |
+|  Nombre  |  voltrix-reportes-iac                                               |
+|  Rol     |  arn:aws:iam::000000000000:role/voltrix-reportes-iac-cluster-role   |
++----------+---------------------------------------------------------------------+
+
+> aws eks describe-nodegroup --cluster-name voltrix-reportes-iac --nodegroup-name general --profile floci
+------------------------------------------------
+|               DescribeNodegroup              |
++-----------+---------+----------+-------------+
+| Deseados  | Estado  |  Grupo   |    Tipo     |
++-----------+---------+----------+-------------+
+|  1        |  ACTIVE |  general |  t3.medium  |
++-----------+---------+----------+-------------+
+
+> docker ps --filter name=floci-aws-eks
+NAMES                                STATUS          PORTS
+floci-aws-eks-voltrix-reportes-iac   Up 6 seconds    0.0.0.0:6501->6443/tcp, [::]:6501->6443/tcp
+floci-aws-eks-voltrix-reportes       Up 20 minutes   0.0.0.0:6500->6443/tcp, [::]:6500->6443/tcp

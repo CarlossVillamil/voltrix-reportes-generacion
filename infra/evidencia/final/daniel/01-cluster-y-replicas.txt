@@ -1,0 +1,24 @@
+Fecha: mié 09/12/2026 22:13:24,01
+
+> kubectl get nodes -o wide
+NAME                               STATUS   ROLES           AGE    VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE           KERNEL-VERSION                     CONTAINER-RUNTIME
+i-517f15ad63d335709.ec2.internal   Ready    control-plane   7d3h   v1.34.1+k3s1   172.17.0.2    <none>        K3s v1.34.1+k3s1   6.6.87.2-microsoft-standard-WSL2   containerd://2.1.4-k3s2
+
+> kubectl get deployments,pods,services -n voltrix-reportes -o wide
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                                                                       SELECTOR
+deployment.apps/api-reportes   2/2     2            2           7d3h   api          000000000000.dkr.ecr.us-east-1.localhost:4566/voltrix/reportes-api:avance2   app=api-reportes
+deployment.apps/db-reportes    1/1     1            1           7d3h   postgres     postgres:16-alpine                                                           app=db-reportes
+
+NAME                                READY   STATUS    RESTARTS      AGE    IP           NODE                               NOMINATED NODE   READINESS GATES
+pod/api-reportes-79444cbc44-9cfkm   1/1     Running   1 (18m ago)   7d3h   10.42.0.11   i-517f15ad63d335709.ec2.internal   <none>           <none>
+pod/api-reportes-79444cbc44-cbc4c   1/1     Running   1 (18m ago)   7d3h   10.42.0.8    i-517f15ad63d335709.ec2.internal   <none>           <none>
+pod/db-reportes-5b6c6f58ff-n8rmh    1/1     Running   0             13m    10.42.0.12   i-517f15ad63d335709.ec2.internal   <none>           <none>
+
+NAME                   TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE    SELECTOR
+service/api-reportes   ClusterIP   10.100.125.178   <none>        80/TCP     7d3h   app=api-reportes
+service/db-reportes    ClusterIP   10.100.88.120    <none>        5432/TCP   7d3h   app=db-reportes
+
+> kubectl get endpoints api-reportes -n voltrix-reportes
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME           ENDPOINTS                        AGE
+api-reportes   10.42.0.11:8000,10.42.0.8:8000   7d3h

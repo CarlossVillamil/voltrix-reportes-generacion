@@ -1,0 +1,349 @@
+Fecha: mié 09/12/2026 22:15:19,16
+
+> terraform -chdir=terraform\floci-eks destroy -auto-approve
+aws_iam_role.cluster: Refreshing state... [id=voltrix-reportes-iac-cluster-role]
+aws_iam_role.nodos: Refreshing state... [id=voltrix-reportes-iac-nodos-role]
+aws_vpc.this: Refreshing state... [id=vpc-f9e5cd48]
+aws_subnet.nodos[0]: Refreshing state... [id=subnet-da14d942]
+aws_subnet.nodos[1]: Refreshing state... [id=subnet-17ae0a64]
+aws_eks_cluster.this: Refreshing state... [id=voltrix-reportes-iac]
+aws_eks_node_group.general: Refreshing state... [id=voltrix-reportes-iac:general]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_eks_cluster.this will be destroyed
+  - resource "aws_eks_cluster" "this" {
+      - arn                           = "arn:aws:eks:us-east-1:000000000000:cluster/voltrix-reportes-iac" -> null
+      - bootstrap_self_managed_addons = true -> null
+      - certificate_authority         = [
+          - {
+              - data = "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJkVENDQVIyZ0F3SUJBZ0lCQURBS0JnZ3Foa2pPUFFRREFqQWpNU0V3SHdZRFZRUUREQmhyTTNNdGMyVnkKZG1WeUxXTmhRREUzT1RZNE56STBPRGd3SGhjTk1qWXhNakV3TURNeE5EUTRXaGNOTXpZeE1qQTNNRE14TkRRNApXakFqTVNFd0h3WURWUVFEREJock0zTXRjMlZ5ZG1WeUxXTmhRREUzT1RZNE56STBPRGd3V1RBVEJnY3Foa2pPClBRSUJCZ2dxaGtqT1BRTUJCd05DQUFSYzQ0YitrTFJBLzIxL0V3ZjRNSGtTQ1VTdWdCN2pNb3pqQnhsK3ViR3MKU1k0NzRCeVQ1SVNqWG14aTBFbThJQmEwbHRZVjVXZURSUW5OWDN1YVR2dnpvMEl3UURBT0JnTlZIUThCQWY4RQpCQU1DQXFRd0R3WURWUjBUQVFIL0JBVXdBd0VCL3pBZEJnTlZIUTRFRmdRVTZCcm95VGVvNmNLZncxVExJWmUvCkZCTThZdmd3Q2dZSUtvWkl6ajBFQXdJRFJnQXdRd0lnRkpDYXdXY1Z2dThuUnltMk0veEZRRCtDOFMxMmZiMHYKZm5jQ25NbnBjRndDSHpUQk5FT25EaHhGaWNTdzEweDJBc2V0cm1NNVVvUVUyNEdmVnIvYzR6ND0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
+            },
+        ] -> null
+      - created_at                    = "2026-12-10T03:14:45Z" -> null
+      - enabled_cluster_log_types     = [] -> null
+      - endpoint                      = "https://localhost:6501" -> null
+      - id                            = "voltrix-reportes-iac" -> null
+      - identity                      = [
+          - {
+              - oidc = [
+                  - {
+                      - issuer = "https://oidc.eks.us-east-1.amazonaws.com/id/707BEA98A2474BCD9377C197276D6F7E"
+                    },
+                ]
+            },
+        ] -> null
+      - name                          = "voltrix-reportes-iac" -> null
+      - platform_version              = "eks.1" -> null
+      - role_arn                      = "arn:aws:iam::000000000000:role/voltrix-reportes-iac-cluster-role" -> null
+      - status                        = "ACTIVE" -> null
+      - tags                          = {
+          - "Equipo"   = "equipo-4"
+          - "Proyecto" = "voltrix-energy"
+          - "Servicio" = "reportes-generacion"
+        } -> null
+      - tags_all                      = {
+          - "Equipo"   = "equipo-4"
+          - "Proyecto" = "voltrix-energy"
+          - "Servicio" = "reportes-generacion"
+        } -> null
+      - version                       = "1.29" -> null
+
+      - access_config {
+          - authentication_mode                         = "CONFIG_MAP" -> null
+          - bootstrap_cluster_creator_admin_permissions = true -> null
+        }
+
+      - kubernetes_network_config {
+          - ip_family         = "ipv4" -> null
+          - service_ipv4_cidr = "10.100.0.0/16" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - vpc_config {
+          - cluster_security_group_id = "sg-08eacd0aea2c6f388" -> null
+          - endpoint_private_access   = false -> null
+          - endpoint_public_access    = true -> null
+          - public_access_cidrs       = [
+              - "0.0.0.0/0",
+            ] -> null
+          - security_group_ids        = [] -> null
+          - subnet_ids                = [
+              - "subnet-17ae0a64",
+              - "subnet-da14d942",
+            ] -> null
+          - vpc_id                    = "vpc-f9e5cd48" -> null
+        }
+    }
+
+  # aws_eks_node_group.general will be destroyed
+  - resource "aws_eks_node_group" "general" {
+      - ami_type               = "AL2_x86_64" -> null
+      - arn                    = "arn:aws:eks:us-east-1:000000000000:nodegroup/voltrix-reportes-iac/general/a9cd75d7-e459-463f-a056-2211851f2a69" -> null
+      - capacity_type          = "ON_DEMAND" -> null
+      - cluster_name           = "voltrix-reportes-iac" -> null
+      - disk_size              = 20 -> null
+      - id                     = "voltrix-reportes-iac:general" -> null
+      - instance_types         = [
+          - "t3.medium",
+        ] -> null
+      - labels                 = {
+          - "equipo" = "equipo-4"
+        } -> null
+      - node_group_name        = "general" -> null
+      - node_role_arn          = "arn:aws:iam::000000000000:role/voltrix-reportes-iac-nodos-role" -> null
+      - release_version        = "1.29-eks-1" -> null
+      - resources              = [
+          - {
+              - autoscaling_groups              = [
+                  - {
+                      - name = "eks-general-0f251aa2"
+                    },
+                ]
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - status                 = "ACTIVE" -> null
+      - subnet_ids             = [
+          - "subnet-17ae0a64",
+          - "subnet-da14d942",
+        ] -> null
+      - tags                   = {
+          - "Equipo"   = "equipo-4"
+          - "Proyecto" = "voltrix-energy"
+          - "Servicio" = "reportes-generacion"
+        } -> null
+      - tags_all               = {
+          - "Equipo"   = "equipo-4"
+          - "Proyecto" = "voltrix-energy"
+          - "Servicio" = "reportes-generacion"
+        } -> null
+      - version                = "1.29" -> null
+        # (1 unchanged attribute hidden)
+
+      - scaling_config {
+          - desired_size = 1 -> null
+          - max_size     = 2 -> null
+          - min_size     = 1 -> null
+        }
+
+      - update_config {
+          - max_unavailable            = 1 -> null
+          - max_unavailable_percentage = 0 -> null
+        }
+    }
+
+  # aws_iam_role.cluster will be destroyed
+  - resource "aws_iam_role" "cluster" {
+      - arn                   = "arn:aws:iam::000000000000:role/voltrix-reportes-iac-cluster-role" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "eks.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-10T03:14:35Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "voltrix-reportes-iac-cluster-role" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "voltrix-reportes-iac-cluster-role" -> null
+      - path                  = "/" -> null
+      - tags                  = {
+          - "Equipo"   = "equipo-4"
+          - "Proyecto" = "voltrix-energy"
+          - "Servicio" = "reportes-generacion"
+        } -> null
+      - tags_all              = {
+          - "Equipo"   = "equipo-4"
+          - "Proyecto" = "voltrix-energy"
+          - "Servicio" = "reportes-generacion"
+        } -> null
+      - unique_id             = "AROAOEMBEITGCZDJ41B0" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_iam_role.nodos will be destroyed
+  - resource "aws_iam_role" "nodos" {
+      - arn                   = "arn:aws:iam::000000000000:role/voltrix-reportes-iac-nodos-role" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-10T03:14:35Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "voltrix-reportes-iac-nodos-role" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "voltrix-reportes-iac-nodos-role" -> null
+      - path                  = "/" -> null
+      - tags                  = {
+          - "Equipo"   = "equipo-4"
+          - "Proyecto" = "voltrix-energy"
+          - "Servicio" = "reportes-generacion"
+        } -> null
+      - tags_all              = {
+          - "Equipo"   = "equipo-4"
+          - "Proyecto" = "voltrix-energy"
+          - "Servicio" = "reportes-generacion"
+        } -> null
+      - unique_id             = "AROA9BG7ALMXAGVZNWEE" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_subnet.nodos[0] will be destroyed
+  - resource "aws_subnet" "nodos" {
+      - arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-da14d942" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.40.0.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-da14d942" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "000000000000" -> null
+      - tags                                           = {
+          - "Equipo"   = "equipo-4"
+          - "Name"     = "voltrix-reportes-iac-subred-0"
+          - "Proyecto" = "voltrix-energy"
+          - "Servicio" = "reportes-generacion"
+        } -> null
+      - tags_all                                       = {
+          - "Equipo"   = "equipo-4"
+          - "Name"     = "voltrix-reportes-iac-subred-0"
+          - "Proyecto" = "voltrix-energy"
+          - "Servicio" = "reportes-generacion"
+        } -> null
+      - vpc_id                                         = "vpc-f9e5cd48" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_subnet.nodos[1] will be destroyed
+  - resource "aws_subnet" "nodos" {
+      - arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-17ae0a64" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az2" -> null
+      - cidr_block                                     = "10.40.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-17ae0a64" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "000000000000" -> null
+      - tags                                           = {
+          - "Equipo"   = "equipo-4"
+          - "Name"     = "voltrix-reportes-iac-subred-1"
+          - "Proyecto" = "voltrix-energy"
+          - "Servicio" = "reportes-generacion"
+        } -> null
+      - tags_all                                       = {
+          - "Equipo"   = "equipo-4"
+          - "Name"     = "voltrix-reportes-iac-subred-1"
+          - "Proyecto" = "voltrix-energy"
+          - "Servicio" = "reportes-generacion"
+        } -> null
+      - vpc_id                                         = "vpc-f9e5cd48" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_vpc.this will be destroyed
+  - resource "aws_vpc" "this" {
+      - arn                                  = "arn:aws:ec2:us-east-1:000000000000:vpc/vpc-f9e5cd48" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.40.0.0/16" -> null
+      - default_network_acl_id               = "acl-2c973cef1a5a5daf3" -> null
+      - default_route_table_id               = "rtb-a487678c632f478bb" -> null
+      - default_security_group_id            = "sg-15d3236a74dcf42be" -> null
+      - dhcp_options_id                      = "dopt-default" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-f9e5cd48" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-a487678c632f478bb" -> null
+      - owner_id                             = "000000000000" -> null
+      - tags                                 = {
+          - "Equipo"   = "equipo-4"
+          - "Name"     = "voltrix-reportes-iac-vpc"
+          - "Proyecto" = "voltrix-energy"
+          - "Servicio" = "reportes-generacion"
+        } -> null
+      - tags_all                             = {
+          - "Equipo"   = "equipo-4"
+          - "Name"     = "voltrix-reportes-iac-vpc"
+          - "Proyecto" = "voltrix-energy"
+          - "Servicio" = "reportes-generacion"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 7 to destroy.
+
+Changes to Outputs:
+  - comando_kubeconfig = "aws eks update-kubeconfig --name voltrix-reportes-iac --alias floci-voltrix-reportes-iac --profile floci-k8s" -> null
+  - endpoint_cluster   = "https://localhost:6501" -> null
+  - estado_cluster     = "ACTIVE" -> null
+  - nombre_cluster     = "voltrix-reportes-iac" -> null
+aws_eks_node_group.general: Destroying... [id=voltrix-reportes-iac:general]
+aws_eks_node_group.general: Destruction complete after 1s
+aws_iam_role.nodos: Destroying... [id=voltrix-reportes-iac-nodos-role]
+aws_eks_cluster.this: Destroying... [id=voltrix-reportes-iac]
+aws_iam_role.nodos: Destruction complete after 0s
+aws_eks_cluster.this: Still destroying... [id=voltrix-reportes-iac, 00m10s elapsed]
+aws_eks_cluster.this: Still destroying... [id=voltrix-reportes-iac, 00m20s elapsed]
+aws_eks_cluster.this: Still destroying... [id=voltrix-reportes-iac, 00m30s elapsed]
+aws_eks_cluster.this: Still destroying... [id=voltrix-reportes-iac, 00m40s elapsed]
+aws_eks_cluster.this: Destruction complete after 48s
+aws_subnet.nodos[0]: Destroying... [id=subnet-da14d942]
+aws_iam_role.cluster: Destroying... [id=voltrix-reportes-iac-cluster-role]
+aws_subnet.nodos[1]: Destroying... [id=subnet-17ae0a64]
+aws_subnet.nodos[1]: Destruction complete after 0s
+aws_iam_role.cluster: Destruction complete after 0s
+aws_subnet.nodos[0]: Destruction complete after 0s
+aws_vpc.this: Destroying... [id=vpc-f9e5cd48]
+aws_vpc.this: Destruction complete after 1s
+
+Destroy complete! Resources: 7 destroyed.
+
+> docker volume rm floci-aws-eks-voltrix-reportes-iac
+Error response from daemon: No such container: floci-aws-eks-voltrix-reportes-iac
+floci-aws-eks-voltrix-reportes-iac
+
+> aws eks list-clusters --profile floci
+{
+    "clusters": [
+        "voltrix-reportes"
+    ]
+}

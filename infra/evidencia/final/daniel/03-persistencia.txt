@@ -1,0 +1,55 @@
+Fecha: mié 09/12/2026 22:13:33,12
+
+=== ANTES ===
+> kubectl get pods -l app=db-reportes -n voltrix-reportes -o wide
+NAME                           READY   STATUS    RESTARTS   AGE   IP           NODE                               NOMINATED NODE   READINESS GATES
+db-reportes-5b6c6f58ff-n8rmh   1/1     Running   0          13m   10.42.0.12   i-517f15ad63d335709.ec2.internal   <none>           <none>
+
+> psql: fila marcada 'prueba-persistencia'
+> psql: conteo
+        tabla        | filas 
+---------------------+-------
+ ejecucion_calculo   |     3
+ agregado_generacion |    64
+(2 rows)
+
+ id |     request_id      |   estado   |          iniciado_en          
+----+---------------------+------------+-------------------------------
+  3 | prueba-persistencia | completado | 2026-12-10 03:12:41.449115+00
+(1 row)
+
+
+=== BORRAR EL POD: 22:13:38,24 ===
+> kubectl delete pod -l app=db-reportes -n voltrix-reportes
+pod "db-reportes-5b6c6f58ff-n8rmh" deleted
+
+> kubectl wait --for=condition=ready pod -l app=db-reportes -n voltrix-reportes --timeout=180s
+pod/db-reportes-5b6c6f58ff-qvq9m condition met
+
+=== DESPUES: 22:13:52,20 ===
+> kubectl get pods -l app=db-reportes -n voltrix-reportes -o wide
+NAME                           READY   STATUS    RESTARTS   AGE   IP           NODE                               NOMINATED NODE   READINESS GATES
+db-reportes-5b6c6f58ff-qvq9m   1/1     Running   0          14s   10.42.0.13   i-517f15ad63d335709.ec2.internal   <none>           <none>
+
+> psql: conteo
+        tabla        | filas 
+---------------------+-------
+ ejecucion_calculo   |     3
+ agregado_generacion |    64
+(2 rows)
+
+ id |     request_id      |   estado   |          iniciado_en          
+----+---------------------+------------+-------------------------------
+  3 | prueba-persistencia | completado | 2026-12-10 03:12:41.449115+00
+(1 row)
+
+
+> kubectl get pv,pvc -n voltrix-reportes
+NAME                                    CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                                STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+persistentvolume/db-reportes-datos-pv   1Gi        RWO            Retain           Bound    voltrix-reportes/db-reportes-datos                  <unset>                          7d3h
+
+NAME                                      STATUS   VOLUME                 CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/db-reportes-datos   Bound    db-reportes-datos-pv   1Gi        RWO                           <unset>                 7d3h
+
+> GET http://api-reportes/health  [despues del reinicio de la base]
+{"estado":"disponible","baseDatos":"ok","version":"1.0.0","tiempoActivoSeg":1127}
